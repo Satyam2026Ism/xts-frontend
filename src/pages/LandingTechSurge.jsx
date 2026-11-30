@@ -1,42 +1,42 @@
-﻿import { useForm } from "react-hook-form"
-import { zodResolver } from "@hookform/resolvers/zod"
-import { z } from "zod"
-import { motion } from "framer-motion"
-import { useState } from "react"
-import toast from "react-hot-toast"
-import axios from "axios"
-import { Link } from "react-router-dom"
-import { FaArrowRight, FaCheckCircle, FaBolt, FaCode, FaRobot, FaLayerGroup } from "react-icons/fa"
-import styles from "./LandingTechSurge.module.css"
+﻿import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { z } from 'zod'
+import { motion } from 'framer-motion'
+import { useState } from 'react'
+import toast from 'react-hot-toast'
+import axios from 'axios'
+import { Link } from 'react-router-dom'
+import { FaArrowRight, FaBolt } from 'react-icons/fa'
+import styles from './LandingTechSurge.module.css'
 
 const fadeUp = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } }
 const stagger = { visible: { transition: { staggerChildren: 0.1 } } }
 
 const schema = z.object({
-  name:              z.string().min(2, "Name is required"),
-  company:           z.string().min(2, "Company is required"),
-  email:             z.string().email("Valid email required"),
-  phone:             z.string().min(6, "Phone is required"),
-  techRolesNeeded:   z.string().optional(),
-  teamSize:          z.string().optional(),
-  engagementModel:   z.string().optional(),
-  targetGeography:   z.string().optional(),
-  hiringUrgency:     z.string().optional(),
-  notes:             z.string().optional(),
+  name:            z.string().min(2, 'Name is required'),
+  company:         z.string().min(2, 'Company is required'),
+  email:           z.string().email('Valid email required'),
+  phone:           z.string().min(6, 'Phone is required'),
+  techRolesNeeded: z.string().optional(),
+  teamSize:        z.string().optional(),
+  engagementModel: z.string().optional(),
+  targetGeography: z.string().optional(),
+  hiringUrgency:   z.string().optional(),
+  notes:           z.string().optional(),
 })
 
 const techRoles = [
-  { icon: <FaRobot />,     label: "AI / ML Engineers",           desc: "Generative AI, model training, MLOps, and data pipelines." },
-  { icon: <FaCode />,      label: "Full-Stack Developers",        desc: "React, Node.js, cloud architectures, and API design." },
-  { icon: <FaBolt />,      label: "QA Automation Engineers",      desc: "Selenium, Cypress, Playwright, and CI/CD integration." },
-  { icon: <FaLayerGroup />, label: "UX / UI Designers",          desc: "Figma, design systems, user research, and product thinking." },
+  { num: '01', tag: 'AI & DATA',   label: 'AI / ML Engineers',     desc: 'Generative AI, LLM pipelines, MLOps, and predictive data science.', image: '/assets/images/domain-ai-ml.jpg' },
+  { num: '02', tag: 'FULL-STACK',  label: 'Full-Stack & Cloud',    desc: 'React, Node.js, scalable cloud architectures, and DevOps.', image: '/assets/images/service-contract.jpg' },
+  { num: '03', tag: 'UX & PRODUCT',label: 'UX / UI & Product',     desc: 'Figma systems, user research, product leads, and Agile delivery.', image: '/assets/images/domain-ux-product.jpg' },
+  { num: '04', tag: 'REMOTE EOR',  label: 'Global Tech Pods',      desc: 'Distributed QA, engineering & data pods managed under XTS payroll.', image: '/assets/images/service-eor.jpg' },
 ]
 
 const stats = [
-  { v: "48hr",  l: "Average shortlist delivery" },
-  { v: "100%",  l: "Pre-vetted candidates" },
-  { v: "10+",   l: "Global tech talent markets" },
-  { v: "0",     l: "Risk on contingency model" },
+  { v: '48hr', l: 'Shortlist delivery' },
+  { v: '100%', l: 'Pre-vetted talent' },
+  { v: '10+',  l: 'Global tech hubs' },
+  { v: '0',    l: 'Upfront risk' },
 ]
 
 export default function LandingTechSurge() {
@@ -46,11 +46,11 @@ export default function LandingTechSurge() {
   const onSubmit = async (data) => {
     setLoading(true)
     try {
-      await axios.post("/api/leads/tech-surge", data)
-      toast.success("Thanks! Our tech hiring specialist will contact you within 24 hours.")
+      await axios.post('/api/leads/tech-surge', data)
+      toast.success('Thanks! Our tech hiring specialist will contact you within 24 hours.')
       reset()
     } catch {
-      toast.error("Something went wrong. Please try again or email us directly.")
+      toast.error('Something went wrong. Please try again or email us directly.')
     } finally {
       setLoading(false)
     }
@@ -62,9 +62,14 @@ export default function LandingTechSurge() {
         <div className="container">
           <motion.div className={styles.heroInner} initial="hidden" animate="visible" variants={stagger}>
             <motion.div className={styles.heroContent} variants={fadeUp}>
-              <span className={styles.badge}><FaBolt size={12} /> Tech & AI Surge Campaign</span>
-              <h1>Scaling Tech, AI & Product Teams Fast</h1>
-              <p>Targeting hiring leaders who need AI/ML engineers, full-stack developers, QA automation, UX/UI designers, or data and product specialists — on contract or direct hire.</p>
+              <span className={styles.badge}><FaBolt size={12} /> Tech &amp; AI Surge Campaign</span>
+              <h1>
+                Scaling <em>Tech, AI &amp; Product Teams</em> Fast
+              </h1>
+              <p>
+                Built for hiring leaders who need AI/ML engineers, full-stack developers, QA automation,
+                UX/UI designers, or data and product specialists — on contract or direct hire.
+              </p>
               <div className={styles.statsRow}>
                 {stats.map((s, i) => (
                   <div key={i} className={styles.statBox}>
@@ -75,7 +80,10 @@ export default function LandingTechSurge() {
               </div>
             </motion.div>
 
-            <motion.div className={styles.formCard} variants={{ hidden: { opacity: 0, x: 24 }, visible: { opacity: 1, x: 0, transition: { duration: 0.6 } } }}>
+            <motion.div
+              className={styles.formCard}
+              variants={{ hidden: { opacity: 0, x: 24 }, visible: { opacity: 1, x: 0, transition: { duration: 0.6 } } }}
+            >
               <div className={styles.formHeader}>
                 <span className={styles.formBadge}>Fast-Track Tech Hiring</span>
                 <h2>Find Your Tech Specialist</h2>
@@ -85,35 +93,35 @@ export default function LandingTechSurge() {
                 <div className={styles.formRow}>
                   <div className="form-group">
                     <label>Your Name *</label>
-                    <input {...register("name")} placeholder="Full name" />
+                    <input {...register('name')} placeholder="Full name" />
                     {errors.name && <p className="form-error">{errors.name.message}</p>}
                   </div>
                   <div className="form-group">
                     <label>Company *</label>
-                    <input {...register("company")} placeholder="Company name" />
+                    <input {...register('company')} placeholder="Company name" />
                     {errors.company && <p className="form-error">{errors.company.message}</p>}
                   </div>
                 </div>
                 <div className={styles.formRow}>
                   <div className="form-group">
                     <label>Work Email *</label>
-                    <input {...register("email")} type="email" placeholder="you@company.com" />
+                    <input {...register('email')} type="email" placeholder="you@company.com" />
                     {errors.email && <p className="form-error">{errors.email.message}</p>}
                   </div>
                   <div className="form-group">
                     <label>Phone *</label>
-                    <input {...register("phone")} placeholder="+91 / +1 ..." />
+                    <input {...register('phone')} placeholder="+91 / +1 ..." />
                     {errors.phone && <p className="form-error">{errors.phone.message}</p>}
                   </div>
                 </div>
                 <div className="form-group">
                   <label>Tech Roles Needed</label>
-                  <input {...register("techRolesNeeded")} placeholder="e.g. AI/ML Engineer, Full-Stack Dev, QA Lead" />
+                  <input {...register('techRolesNeeded')} placeholder="e.g. AI/ML Engineer, Full-Stack Dev, QA Lead" />
                 </div>
                 <div className={styles.formRow}>
                   <div className="form-group">
                     <label>Team Size Needed</label>
-                    <select {...register("teamSize")}>
+                    <select {...register('teamSize')}>
                       <option value="">Select range</option>
                       <option>1-2 specialists</option>
                       <option>3-5 specialists</option>
@@ -123,7 +131,7 @@ export default function LandingTechSurge() {
                   </div>
                   <div className="form-group">
                     <label>Engagement Model</label>
-                    <select {...register("engagementModel")}>
+                    <select {...register('engagementModel')}>
                       <option value="">Select model</option>
                       <option>Contract / Staff Augmentation</option>
                       <option>Direct / Contingency Hire</option>
@@ -135,7 +143,7 @@ export default function LandingTechSurge() {
                 <div className={styles.formRow}>
                   <div className="form-group">
                     <label>Target Geography</label>
-                    <select {...register("targetGeography")}>
+                    <select {...register('targetGeography')}>
                       <option value="">Select region</option>
                       <option>India</option>
                       <option>APAC</option>
@@ -145,7 +153,7 @@ export default function LandingTechSurge() {
                   </div>
                   <div className="form-group">
                     <label>Hiring Urgency</label>
-                    <select {...register("hiringUrgency")}>
+                    <select {...register('hiringUrgency')}>
                       <option value="">Select timeline</option>
                       <option>Immediate (this week)</option>
                       <option>Within 30 Days</option>
@@ -155,12 +163,12 @@ export default function LandingTechSurge() {
                 </div>
                 <div className="form-group">
                   <label>Additional Notes</label>
-                  <textarea {...register("notes")} rows={2} placeholder="Tech stack, project details, budget range..." />
+                  <textarea {...register('notes')} rows={2} placeholder="Tech stack, project details, timeline..." />
                 </div>
                 <button type="submit" className={`btn btn-primary ${styles.submitBtn}`} disabled={loading}>
-                  {loading ? "Submitting..." : <>Get 48hr Shortlist <FaArrowRight size={13} /></>}
+                  {loading ? 'Submitting...' : <>Get 48hr Shortlist <FaArrowRight size={13} /></>}
                 </button>
-                <p className={styles.formNote}>48-hour shortlist guarantee on most tech roles.</p>
+                <p className={styles.formNote}>48-hour shortlist turnaround on core tech roles.</p>
               </form>
             </motion.div>
           </motion.div>
@@ -170,16 +178,22 @@ export default function LandingTechSurge() {
       <section className="section section--alt">
         <div className="container">
           <motion.div className="section-heading" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
-            <div className="accent-line" />
-            <h2>Specialized Tech Talent We Place</h2>
-            <p>From AI engineers to UX designers — vetted and ready to deploy.</p>
+            <span className="eyebrow">Specialized Tech Verticals</span>
+            <h2>Tech Talent We <em>Place Fast</em></h2>
+            <p>From Generative AI engineers to UX product designers — pre-vetted and ready to deploy.</p>
           </motion.div>
-          <motion.div className="grid-4" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
-            {techRoles.map((r, i) => (
-              <motion.div key={i} className={`card ${styles.roleCard}`} variants={fadeUp}>
-                <span className={styles.roleIcon}>{r.icon}</span>
-                <h3>{r.label}</h3>
-                <p>{r.desc}</p>
+          <motion.div className={styles.techPhotoGrid} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
+            {techRoles.map(r => (
+              <motion.div key={r.num} className={styles.techPhotoCard} variants={fadeUp}>
+                <div className={styles.techMedia}>
+                  <img src={r.image} alt={r.label} loading="lazy" />
+                  <span className={styles.techNum}>{r.num}</span>
+                  <span className={styles.techTag}>{r.tag}</span>
+                </div>
+                <div className={styles.techContent}>
+                  <h3>{r.label}</h3>
+                  <p>{r.desc}</p>
+                </div>
               </motion.div>
             ))}
           </motion.div>
@@ -190,14 +204,14 @@ export default function LandingTechSurge() {
         <div className="container">
           <motion.div className={styles.processGrid} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
             <motion.div className={styles.processHeader} variants={fadeUp}>
-              <div className="accent-line" />
-              <h2>How Our 48hr Process Works</h2>
+              <span className="eyebrow">Rapid Delivery</span>
+              <h2>How Our 48-Hour Surge Works</h2>
             </motion.div>
             {[
-              { step: "01", title: "Submit Your Brief", desc: "Fill in the form with your tech roles and requirements." },
-              { step: "02", title: "Specialist Review",  desc: "Our tech hiring specialist analyses your requirements within hours." },
-              { step: "03", title: "Market Outreach",   desc: "We immediately activate our pre-vetted tech talent network." },
-              { step: "04", title: "Shortlist Delivered", desc: "Pre-screened, interview-ready profiles in your inbox within 48 hours." },
+              { step: '01', title: 'Submit Your Brief',   desc: 'Share your tech stack, seniority bar, and engagement model.' },
+              { step: '02', title: 'Specialist Review',   desc: 'Our tech TA lead maps active & passive engineers within hours.' },
+              { step: '03', title: 'Rigorous Vetting',    desc: 'Competency, system-design & communication screening completed.' },
+              { step: '04', title: 'Shortlist Delivered', desc: 'Interview-ready profiles delivered directly to your inbox in 48 hours.' },
             ].map((p, i) => (
               <motion.div key={i} className={styles.processStep} variants={fadeUp}>
                 <span className={styles.stepNum}>{p.step}</span>

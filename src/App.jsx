@@ -1,19 +1,48 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { useEffect } from 'react'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
-import Home             from './pages/Home'
-import Services         from './pages/Services'
-import Contact          from './pages/Contact'
-import JobOpenings      from './pages/JobOpenings'
+import FloatingWhatsApp from './components/FloatingWhatsApp'
+import Home from './pages/Home'
+import Services from './pages/Services'
+import Contact from './pages/Contact'
+import JobOpenings from './pages/JobOpenings'
 import LandingEmployers from './pages/LandingEmployers'
 import LandingCandidates from './pages/LandingCandidates'
 import LandingTechSurge from './pages/LandingTechSurge'
 
+function ScrollToTop() {
+  const { pathname, hash } = useLocation()
+  useEffect(() => {
+    if (hash) {
+      const target = document.querySelector(hash)
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' })
+        return
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [pathname, hash])
+  return null
+}
+
 export default function App() {
   return (
     <BrowserRouter>
-      <Toaster position="top-right" toastOptions={{ duration: 4000 }} />
+      <ScrollToTop />
+      <Toaster
+        position="top-right"
+        toastOptions={{
+          duration: 4000,
+          style: {
+            borderRadius: '10px',
+            background: '#013b43',
+            color: '#fff',
+            fontWeight: 600,
+          },
+        }}
+      />
       <Navbar />
       <main>
         <Routes>
@@ -27,6 +56,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <FloatingWhatsApp />
     </BrowserRouter>
   )
 }

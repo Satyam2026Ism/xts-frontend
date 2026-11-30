@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import {
   FaPhone, FaEnvelope, FaWhatsapp,
-  FaLinkedin, FaMapMarkerAlt
+  FaLinkedin, FaGlobe, FaArrowRight, FaBolt
 } from 'react-icons/fa'
 import styles from './Footer.module.css'
 
@@ -10,85 +10,124 @@ export default function Footer() {
 
   return (
     <footer className={styles.footer}>
-      <div className={`container ${styles.grid}`}>
+      {/* Top Diagonal-Striped Quick-Contact Banner (Reference Screenshot 6) */}
+      <div className={styles.topStrip}>
+        <div className={`container ${styles.stripInner}`}>
+          <a href="tel:+918105974986" className={styles.stripItem}>
+            <FaPhone size={14} />
+            <span>Call Us: <strong>+91 81059 74986</strong></span>
+          </a>
+          <a href="mailto:contact@xclusivetalentsolutions.com" className={styles.stripItem}>
+            <FaEnvelope size={14} />
+            <span><strong>contact@xclusivetalentsolutions.com</strong></span>
+          </a>
+          <span className={styles.stripItem}>
+            <FaGlobe size={14} />
+            <span><strong>India · APAC · North America</strong></span>
+          </span>
+        </div>
+      </div>
 
+      {/* Main 4-Column Dark Footer */}
+      <div className={`container ${styles.grid}`}>
         {/* Brand column */}
         <div className={styles.brand}>
-          <img
-            src="/assets/logos/xts-logo-full.png"
-            alt="Xclusive Talent Solutions"
-            height={56}
-            className={styles.logo}
-          />
+          <Link to="/" className={styles.logoPill}>
+            <img
+              src="/assets/logos/xts-logo-full.png"
+              alt="Xclusive Talent Solutions"
+              height={42}
+            />
+          </Link>
+          <span className={styles.brandEyebrow}>PRECISION TALENT ADVISORY</span>
           <p className={styles.tagline}>
-            Precision recruitment and agile workforce solutions across
-            India, APAC, and North America.
+            Bridging ambitious organizations and exceptional leaders across India,
+            APAC, and North America through retained search, contingency, contract
+            staffing, and compliant global EOR.
           </p>
+          <div className={styles.contactStack}>
+            <a href="mailto:contact@xclusivetalentsolutions.com" className={styles.contactItem}>
+              <FaEnvelope size={14} /> contact@xclusivetalentsolutions.com
+            </a>
+            <a href="tel:+918105974986" className={styles.contactItem}>
+              <FaPhone size={14} /> +91 81059 74986
+            </a>
+          </div>
+        </div>
+
+        {/* Platform links */}
+        <div className={styles.links}>
+          <h4><span className={styles.dash} /> Platform</h4>
+          <Link to="/">Home</Link>
+          <Link to="/services">Services Overview</Link>
+          <Link to="/services#engagement-models">Engagement Models</Link>
+          <Link to="/services#industries">Industries Served</Link>
+          <Link to="/#leadership">Leadership Pedigree</Link>
+        </div>
+
+        {/* Explore links */}
+        <div className={styles.links}>
+          <h4><span className={styles.dash} /> Explore</h4>
+          <Link to="/jobs">Active Job Openings</Link>
+          <Link to="/hire">Employers Portal</Link>
+          <Link to="/candidates">Candidate Registration</Link>
+          <Link to="/tech-surge">Tech &amp; AI Surge</Link>
+          <Link to="/contact">Contact Us</Link>
+        </div>
+
+        {/* Quick Actions column */}
+        <div className={styles.actionsCol}>
+          <h4><span className={styles.dash} /> Quick Actions</h4>
+          <div className={styles.actionBtns}>
+            <Link to="/hire" className={styles.actionPrimary}>
+              <span>Hire Talent</span>
+              <FaArrowRight size={13} />
+            </Link>
+            <Link to="/candidates" className={styles.actionSecondary}>
+              Submit Your CV / Profile
+            </Link>
+            <Link to="/tech-surge" className={styles.actionSecondary}>
+              <FaBolt size={12} /> Tech &amp; AI Surge
+            </Link>
+          </div>
           <div className={styles.socials}>
             <a
               href="https://wa.me/918105974986"
               target="_blank"
               rel="noreferrer"
               aria-label="WhatsApp"
-              className={styles.socialIcon}
+              className={styles.socialBtn}
             >
-              <FaWhatsapp size={20} />
+              <FaWhatsapp size={17} />
             </a>
-            {/* LinkedIn — add href when available */}
-            <a href="#" aria-label="LinkedIn" className={styles.socialIcon}>
-              <FaLinkedin size={20} />
+            <a
+              href="mailto:contact@xclusivetalentsolutions.com"
+              aria-label="Email"
+              className={styles.socialBtn}
+            >
+              <FaEnvelope size={16} />
+            </a>
+            <a
+              href="#leadership"
+              aria-label="LinkedIn"
+              className={styles.socialBtn}
+              title="LinkedIn (Coming Soon)"
+            >
+              <FaLinkedin size={16} />
             </a>
           </div>
         </div>
-
-        {/* Quick links */}
-        <div className={styles.links}>
-          <h4>Quick Links</h4>
-          <Link to="/">Home</Link>
-          <Link to="/services">Services</Link>
-          <Link to="/jobs">Job Openings</Link>
-          <Link to="/contact">Contact</Link>
-        </div>
-
-        {/* For employers */}
-        <div className={styles.links}>
-          <h4>For Employers</h4>
-          <Link to="/hire">Hire Talent</Link>
-          <Link to="/hire#engagement-models">Engagement Models</Link>
-          <Link to="/hire#industries">Industries</Link>
-          <Link to="/tech-surge">Tech &amp; AI Surge</Link>
-        </div>
-
-        {/* For candidates */}
-        <div className={styles.links}>
-          <h4>For Candidates</h4>
-          <Link to="/candidates">Submit Profile</Link>
-          <Link to="/jobs">Browse Openings</Link>
-        </div>
-
-        {/* Contact info */}
-        <div className={styles.contact}>
-          <h4>Get in Touch</h4>
-          <a href="tel:+918105974986" className={styles.contactItem}>
-            <FaPhone size={14} /> +91 81059 74986
-          </a>
-          <a href="mailto:contact@xclusivetalentsolutions.com" className={styles.contactItem}>
-            <FaEnvelope size={14} /> contact@xclusivetalentsolutions.com
-          </a>
-          <span className={styles.contactItem}>
-            <FaMapMarkerAlt size={14} /> India &nbsp;|&nbsp; APAC &nbsp;|&nbsp; North America
-          </span>
-        </div>
       </div>
 
-      {/* Bottom bar */}
+      {/* Bottom Legal Bar */}
       <div className={styles.bottom}>
-        <div className="container">
+        <div className={`container ${styles.bottomInner}`}>
           <p>© {year} Xclusive Talent Solutions LLP. All rights reserved.</p>
-          <p className={styles.bottomRight}>
-            Designed &amp; built for&nbsp;
-            <span className={styles.highlight}>XTS</span>
-          </p>
+          <div className={styles.bottomLinks}>
+            <Link to="/services">Services</Link>
+            <Link to="/jobs">Open Roles</Link>
+            <Link to="/contact">Contact</Link>
+          </div>
         </div>
       </div>
     </footer>

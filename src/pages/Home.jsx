@@ -1,365 +1,667 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import axios from 'axios'
 import {
-  FaSearch, FaHandshake, FaRocket, FaShieldAlt,
-  FaArrowRight, FaStar, FaTrophy, FaGlobe, FaUsers
+  FaArrowRight, FaStar, FaTrophy, FaGlobe, FaCheckCircle,
+  FaWhatsapp, FaEnvelope, FaPhone, FaBolt, FaLinkedin,
+  FaMapMarkerAlt, FaClock, FaBriefcase, FaMedal, FaUsers
 } from 'react-icons/fa'
 import styles from './Home.module.css'
 
-// ── Animation helpers ─────────────────────────────────────────
 const fadeUp = {
-  hidden:  { opacity: 0, y: 32 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
+  hidden:  { opacity: 0, y: 28 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } },
 }
-const stagger = { visible: { transition: { staggerChildren: 0.15 } } }
+const stagger = { visible: { transition: { staggerChildren: 0.1 } } }
 
-// ── Data ──────────────────────────────────────────────────────
-const valuePillars = [
-  {
-    icon: <FaSearch size={28} />,
-    title: 'Precision Talent Curation',
-    desc: 'Deep market intelligence matching vetted specialists to your culture and business goals.',
-  },
-  {
-    icon: <FaRocket size={28} />,
-    title: 'Accelerated Time-to-Hire',
-    desc: 'Rigorous technical screening delivers ready-to-interview shortlists fast.',
-  },
-  {
-    icon: <FaShieldAlt size={28} />,
-    title: 'Speed & Predictability',
-    desc: 'Pre-vetted specialists reduce time-to-hire dramatically and eliminate surprise.',
-  },
-  {
-    icon: <FaHandshake size={28} />,
-    title: 'End-to-End Ownership',
-    desc: 'Seamless sourcing, compliance, and workforce management under one roof.',
-  },
+const heroPillars = [
+  { tag: 'PRECISION',  label: 'Talent Curation' },
+  { tag: 'SPEED',      label: '48hr Shortlists' },
+  { tag: 'LEADERSHIP', label: 'Retained Search' },
+  { tag: 'GLOBAL',     label: 'Payroll & EOR' },
 ]
 
 const engagementModels = [
   {
-    tag: 'Zero Risk',
-    title: 'Contingency Search',
-    desc: 'Rapid, zero-risk access to pre-vetted, market-ready specialists. Fees payable only upon a successful hire.',
-    bullets: ['Pay only on success', 'Fast ready-to-interview shortlists', 'Pre-screened quality'],
+    code: 'M1',
+    step: 'CONTINGENCY',
+    eyebrow: 'ZERO-RISK PLACEMENT',
+    title: 'Direct Contingency Search',
+    headerColor: 'azure',
+    desc: 'Rapid, zero-risk access to pre-vetted, market-ready specialists — delivering interview-ready shortlists fast with fees payable only on hire.',
+    bullets: [
+      'Pay only upon successful hire',
+      'Fast ready-to-interview shortlists',
+      'Technical & behavioral pre-screening',
+      'Ideal for tech, product & functional roles',
+    ],
   },
   {
-    tag: 'Senior Focus',
-    title: 'Retained Search',
-    desc: 'Dedicated, confidential headhunting to tap passive executive talent pools and build resilient succession pipelines.',
-    bullets: ['C-Suite & leadership', 'Passive talent access', 'Succession planning'],
+    code: 'M2',
+    step: 'RETAINED',
+    eyebrow: 'EXECUTIVE HEADHUNTING',
+    title: 'Leadership & Retained Search',
+    headerColor: 'olive',
+    desc: 'Dedicated, confidential headhunting to tap passive executive talent pools and build resilient succession pipelines for C-Suite & senior roles.',
+    bullets: [
+      'Confidential C-Suite & VP search',
+      'Passive leadership market mapping',
+      'Deep competency & culture casting',
+      'Long-term succession pipelines',
+    ],
   },
   {
-    tag: 'Agile',
+    code: 'M3',
+    step: 'CONTRACT',
+    eyebrow: 'AGILE SCALING',
     title: 'Contract & Staff Augmentation',
-    desc: 'On-demand project specialists across tech, digital, product, and functional domains with day-one impact.',
-    bullets: ['Zero permanent overhead', 'Plug critical skill gaps', 'Instant deployment'],
+    headerColor: 'teal',
+    desc: 'Deploy on-demand project specialists across AI, engineering, design, and agile delivery to plug critical skill gaps with day-one impact.',
+    bullets: [
+      'Plug critical skill gaps immediately',
+      'Zero permanent headcount overhead',
+      'Tech, QA, UX/UI & delivery specialists',
+      'Flexible short-to-long engagements',
+    ],
   },
   {
-    tag: 'Global',
+    code: 'M4',
+    step: 'GLOBAL EOR',
+    eyebrow: 'BORDERLESS PAYROLL',
     title: 'Remote Workforce & EOR',
-    desc: 'Seamless cross-border hiring across India, APAC, and North America — managed under XTS payroll.',
-    bullets: ['Full onboarding & compliance', 'Eliminate entity setup costs', 'Flexible tenure'],
+    headerColor: 'deep',
+    desc: 'Seamless cross-border hiring across India, APAC, and North America managed under XTS payroll with full onboarding & statutory compliance.',
+    bullets: [
+      'Managed under XTS payroll & compliance',
+      'Eliminate local entity setup costs',
+      'India, APAC & North America reach',
+      'End-to-end onboarding & admin care',
+    ],
   },
 ]
 
-const talentDomains = [
-  'AI / ML Engineers', 'Full-Stack Developers', 'Cloud Architects',
-  'UX / UI Designers', 'QA Automation', 'Data Analysts',
-  'Product Managers', 'Scrum Masters', 'C-Suite Leadership',
-  'Marketing & Creative', 'Finance & Operations', 'HR & Talent'
+const talentVerticals = [
+  {
+    num: '01',
+    badge: 'AI & DATA',
+    title: 'AI, ML & Data Science Experts',
+    desc: 'Generative AI builders, LLM engineers, MLOps architects, and predictive BI analysts driving modern product intelligence.',
+    image: '/assets/images/domain-ai-ml.jpg',
+  },
+  {
+    num: '02',
+    badge: 'ENGINEERING',
+    title: 'Full-Stack, Cloud & QA Teams',
+    desc: 'React, Node.js, cloud-native architects, DevOps, and QA automation specialists ready to ship scalable systems.',
+    image: '/assets/images/service-contract.jpg',
+  },
+  {
+    num: '03',
+    badge: 'DESIGN & PRODUCT',
+    title: 'UX / UI Designers & Product Leads',
+    desc: 'User researchers, design-system leads, product managers, and Scrum Masters crafting intuitive digital experiences.',
+    image: '/assets/images/domain-ux-product.jpg',
+  },
+  {
+    num: '04',
+    badge: 'EXECUTIVE',
+    title: 'C-Suite & Functional Leadership',
+    desc: 'Discreetly sourced VPs, Heads of Engineering, Finance, HR, and Creative leaders tailored to your growth stage.',
+    image: '/assets/images/domain-leadership.jpg',
+  },
+  {
+    num: '05',
+    badge: 'FAST-TRACK',
+    title: 'Market-Ready Contingency Talent',
+    desc: 'Pre-vetted specialists across core business verticals who pass rigorous competency and cultural fit evaluation.',
+    image: '/assets/images/service-contingency.jpg',
+  },
+  {
+    num: '06',
+    badge: 'CROSS-BORDER',
+    title: 'Distributed Remote & EOR Teams',
+    desc: 'Compliant borderless teams operating smoothly across India, APAC, US, and Canadian timezones under XTS care.',
+    image: '/assets/images/service-eor.jpg',
+  },
 ]
 
-const stats = [
-  { icon: <FaTrophy />, value: '20+', label: 'Years APAC & India Leadership' },
-  { icon: <FaGlobe />,  value: '10+', label: 'Cross-Border Markets Served' },
-  { icon: <FaUsers />,  value: '500+', label: 'Leaders & Specialists Placed' },
-  { icon: <FaStar />,   value: '2×',   label: 'Award-Winning HR Leadership' },
+const FALLBACK_JOBS = [
+  {
+    _id: '1',
+    title: 'VP / Head of Engineering or Product',
+    location: 'Bengaluru / Hybrid or Remote (APAC / North America)',
+    experience: '12+ years',
+    salaryRange: 'Competitive / Confidential',
+    type: 'Retained',
+    category: 'Leadership',
+  },
+  {
+    _id: '2',
+    title: 'Full-Stack / Cloud Web Developer',
+    location: 'Remote / Bengaluru',
+    experience: '4–7 years',
+    salaryRange: 'Market / Role-Dependent',
+    type: 'Contract',
+    category: 'Technology',
+  },
+  {
+    _id: '3',
+    title: 'AI / ML or Data Specialist',
+    location: 'Hybrid / Remote',
+    experience: '4–8 years',
+    salaryRange: 'Market / Role-Dependent',
+    type: 'Full-Time',
+    category: 'Data',
+  },
 ]
 
 export default function Home() {
+  const [activeModel, setActiveModel] = useState(0)
+  const [featuredJobs, setFeaturedJobs] = useState(FALLBACK_JOBS)
+
+  useEffect(() => {
+    axios.get('/api/jobs')
+      .then(res => {
+        if (Array.isArray(res.data) && res.data.length > 0) {
+          setFeaturedJobs(res.data.slice(0, 3))
+        }
+      })
+      .catch(() => {})
+  }, [])
+
   return (
     <>
-      {/* ════════ HERO ════════ */}
+      {/* ════════ 1. HERO (Reference Screenshot 5 Aesthetic) ════════ */}
       <section className={styles.hero}>
+        <div className={styles.heroBgGlow} aria-hidden="true" />
         <div className={`container ${styles.heroInner}`}>
+          {/* Left Copy & Glassmorphic Pillar Bar */}
           <motion.div
             className={styles.heroContent}
             initial="hidden"
             animate="visible"
             variants={stagger}
           >
-            <motion.span variants={fadeUp} className={styles.heroBadge}>
-              India &nbsp;•&nbsp; APAC &nbsp;•&nbsp; North America
-            </motion.span>
             <motion.h1 variants={fadeUp} className={styles.heroHeading}>
-              Precision Hiring for <span className={styles.accent}>High-Growth</span> Organizations
+              Where Global Teams Find Their{' '}
+              <span className={styles.heroAccent}>Perfect Talent Match.</span>
             </motion.h1>
+
             <motion.p variants={fadeUp} className={styles.heroSub}>
-              We bridge the gap between ambitious organizations and exceptional talent.
-              Deep regional market intelligence meets rigorous behavioral assessments
-              to build teams that deliver measurable business impact.
+              At Xclusive Talent Solutions, we bridge ambitious, high-growth organizations
+              with exceptional leaders and specialists across India, APAC, and North America.
             </motion.p>
-            <motion.div variants={fadeUp} className={styles.heroCtas}>
-              <Link to="/hire"       className="btn btn-primary">
-                Hire Talent <FaArrowRight size={14} />
-              </Link>
-              <Link to="/candidates" className="btn btn-outline-white">
-                Find Opportunities
-              </Link>
+
+            <motion.div variants={fadeUp} className={styles.heroBadge}>
+              <span className={styles.liveDot} />
+              Bridging India, APAC &amp; North America with 20+ years leadership pedigree
             </motion.div>
-            <motion.div variants={fadeUp} className={styles.heroTrust}>
-              <span>Trusted by global leaders in</span>
-              <span className={styles.trustTags}>
-                Technology · Finance · Creative · Healthcare
-              </span>
+
+            {/* 4-column glassmorphic mini-pillar strip */}
+            <motion.div variants={fadeUp} className={styles.heroPillars}>
+              {heroPillars.map((p, idx) => (
+                <div key={idx} className={styles.heroPillarBox}>
+                  <span className={styles.pillarTag}>{p.tag}</span>
+                  <strong>{p.label}</strong>
+                </div>
+              ))}
+            </motion.div>
+
+            <motion.div variants={fadeUp} className={styles.heroCtas}>
+              <Link to="/hire" className="btn btn-primary">
+                Start Hiring Now <FaArrowRight size={13} />
+              </Link>
+              <Link to="/jobs" className="btn btn-outline-white">
+                Explore Open Roles
+              </Link>
             </motion.div>
           </motion.div>
 
-          {/* Hero visual */}
+          {/* Right Editorial Leadership Photo + Floating Glassmorphic Card */}
           <motion.div
             className={styles.heroVisual}
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
+            initial={{ opacity: 0, scale: 0.96, y: 16 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           >
-            <img
-              src="/assets/logos/xts-logo-icon.png"
-              alt="XTS"
-              className={styles.heroLogo}
-            />
-            <div className={styles.heroBubble1}>Leadership Search</div>
-            <div className={styles.heroBubble2}>Contract & EOR</div>
-            <div className={styles.heroBubble3}>Tech & AI Talent</div>
-          </motion.div>
-        </div>
+            <div className={styles.heroPhotoFrame}>
+              <img
+                src="/assets/images/hero-leadership.jpg"
+                alt="Xclusive Talent Solutions Executive Leadership"
+                className={styles.heroPhoto}
+              />
+              <div className={styles.heroPhotoFade} />
+            </div>
 
-        {/* Wave divider */}
-        <div className={styles.heroWave}>
-          <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg">
-            <path fill="#ffffff" d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z"/>
-          </svg>
+            {/* Floating Credibility / Impact Card (Screenshot 5 overlap card) */}
+            <motion.div
+              className={styles.floatingCard}
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.45, duration: 0.6 }}
+            >
+              <div className={styles.floatingCardHeader}>
+                <span className={styles.floatingIcon}><FaStar size={14} /></span>
+                <div>
+                  <strong>Precision Talent Casting</strong>
+                  <span>APAC · India · North America</span>
+                </div>
+              </div>
+              <p>
+                &ldquo;Deep regional market intelligence combined with rigorous behavioral
+                and competency assessments — building teams that deliver immediate,
+                measurable business impact.&rdquo;
+              </p>
+              <div className={styles.floatingStars}>
+                {[...Array(5)].map((_, i) => <FaStar key={i} size={12} />)}
+                <span>20+ Yrs Executive TA Pedigree</span>
+              </div>
+            </motion.div>
+          </motion.div>
         </div>
       </section>
 
-      {/* ════════ STATS ════════ */}
-      <section className="section">
+      {/* ════════ 2. ENGAGEMENT MODELS — 4-Step Flow & Tall Colored-Header Cards (Screenshot 4) ════════ */}
+      <section className="section section--cream" id="engagement-models">
         <div className="container">
-          <div className={styles.statsGrid}>
-            {stats.map((s, i) => (
+          <motion.div
+            className="section-heading"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: '-60px' }}
+            variants={fadeUp}
+          >
+            <span className="eyebrow">Tailored Engagement Models</span>
+            <h2>
+              How We Help Organizations Scale{' '}
+              <em>Without Borders</em>
+            </h2>
+            <p>
+              Whether you are entering new international markets, scaling rapidly, or
+              navigating a critical leadership transition, our models adapt to your workforce strategy.
+            </p>
+          </motion.div>
+
+          {/* Horizontal Interactive Flow Stepper */}
+          <div className={styles.flowStepper} role="tablist" aria-label="Engagement Models">
+            {engagementModels.map((m, idx) => (
+              <div key={m.code} className={styles.flowStepWrap}>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeModel === idx}
+                  className={`${styles.flowStep} ${activeModel === idx ? styles.flowStepActive : ''}`}
+                  onClick={() => setActiveModel(idx)}
+                >
+                  <span className={`${styles.stepCode} ${styles[`code_${m.headerColor}`]}`}>{m.code}</span>
+                  <span>{m.step}</span>
+                </button>
+                {idx < engagementModels.length - 1 && <span className={styles.flowChevron}>›</span>}
+              </div>
+            ))}
+          </div>
+
+          {/* 4 Tall Colored-Header Cards */}
+          <motion.div
+            className={styles.modelsGrid}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: '-40px' }}
+            variants={stagger}
+          >
+            {engagementModels.map((m, idx) => (
               <motion.div
-                key={i}
-                className={styles.statCard}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
+                key={m.code}
+                variants={fadeUp}
+                onMouseEnter={() => setActiveModel(idx)}
+                className={`${styles.modelCard} ${activeModel === idx ? styles.modelCardActive : ''}`}
               >
-                <span className={styles.statIcon}>{s.icon}</span>
-                <span className={styles.statValue}>{s.value}</span>
-                <span className={styles.statLabel}>{s.label}</span>
+                <div className={`${styles.modelHeader} ${styles[`header_${m.headerColor}`]}`}>
+                  <div className={styles.modelHeaderTop}>
+                    <span className={styles.modelIconDot}>{m.code}</span>
+                    <span className={styles.modelCodeBadge}>{m.step}</span>
+                  </div>
+                  <span className={styles.modelEyebrow}>{m.eyebrow}</span>
+                  <h3>{m.title}</h3>
+                </div>
+                <div className={styles.modelBody}>
+                  <p>{m.desc}</p>
+                  <ul className={styles.modelChecklist}>
+                    {m.bullets.map((b, j) => (
+                      <li key={j}>
+                        <FaCheckCircle className={styles.checkIcon} />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link to="/hire" className={styles.modelLink}>
+                    Request This Model <FaArrowRight size={12} />
+                  </Link>
+                </div>
               </motion.div>
             ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ════════ 3. PHOTO-BACKED TALENT VERTICALS GRID 01–06 (Screenshot 3) ════════ */}
+      <section className="section">
+        <div className="container">
+          <motion.div
+            className="section-heading"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+          >
+            <span className="eyebrow">Specialized Talent Pool</span>
+            <h2>
+              Precision Hiring Across{' '}
+              <em>Every Core Discipline</em>
+            </h2>
+            <p>
+              From niche AI &amp; cloud specialists to transformational C-Suite executives —
+              explore the verticals where XTS delivers immediate impact.
+            </p>
+          </motion.div>
+
+          <motion.div
+            className={styles.photoGrid}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: '-40px' }}
+            variants={stagger}
+          >
+            {talentVerticals.map(item => (
+              <motion.div key={item.num} className={styles.photoCard} variants={fadeUp}>
+                <div className={styles.photoCardMedia}>
+                  <img src={item.image} alt={item.title} loading="lazy" />
+                  <div className={styles.photoFade} />
+                  <span className={styles.numBadge}>{item.num}</span>
+                  <span className={styles.catPill}>{item.badge}</span>
+                </div>
+                <div className={styles.photoCardContent}>
+                  <span className={styles.miniBar} />
+                  <h3>{item.title}</h3>
+                  <p>{item.desc}</p>
+                  <Link to="/services" className={styles.cardExplore}>
+                    Explore Capabilities <FaArrowRight size={11} />
+                  </Link>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ════════ 4. WHO WE ARE / STRATEGIC ADVANTAGE ════════ */}
+      <section className="section section--alt">
+        <div className="container">
+          <div className={styles.advantageSplit}>
+            <motion.div
+              className={styles.advantageVisual}
+              initial={{ opacity: 0, x: -28 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <div className={styles.illustrationBox}>
+                <img
+                  src="/assets/images/who-we-are-illustration.png"
+                  alt="XTS Talent Advisory Strategy"
+                />
+              </div>
+              <div className={styles.metricsStrip}>
+                <div className={styles.metricTile}>
+                  <strong>20+ Yrs</strong>
+                  <span>APAC &amp; India TA Pedigree</span>
+                </div>
+                <div className={styles.metricTile}>
+                  <strong>10+</strong>
+                  <span>Cross-Border Markets</span>
+                </div>
+                <div className={styles.metricTile}>
+                  <strong>48hr</strong>
+                  <span>Tech Shortlist Velocity</span>
+                </div>
+              </div>
+            </motion.div>
+
+            <motion.div
+              className={styles.advantageCopy}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={stagger}
+            >
+              <motion.span variants={fadeUp} className="eyebrow">Why Xclusive Talent Solutions</motion.span>
+              <motion.h2 variants={fadeUp}>
+                On-Demand Talent.{' '}
+                <span className="serif-accent">Exceptional Delivery.</span>
+              </motion.h2>
+              <motion.p variants={fadeUp} className={styles.advantageLead}>
+                We combine deep regional market intelligence with rigorous behavioral and
+                competency assessments so every hire makes an immediate, measurable difference.
+              </motion.p>
+              <motion.div variants={fadeUp} className={styles.advantageList}>
+                {[
+                  {
+                    title: 'Precision Talent Curation',
+                    desc: 'Deep market intelligence matching vetted specialists to your culture and leadership bar.',
+                  },
+                  {
+                    title: 'Accelerated Time-to-Hire',
+                    desc: 'Rigorous technical and competency screening delivers interview-ready shortlists fast.',
+                  },
+                  {
+                    title: 'Cross-Border Execution & EOR',
+                    desc: 'Seamless hiring across India, APAC, US, and Canada with full statutory compliance.',
+                  },
+                  {
+                    title: 'End-to-End Ownership',
+                    desc: 'From executive briefing to onboarding and payroll care under one accountable partner.',
+                  },
+                ].map((pt, idx) => (
+                  <div key={idx} className={styles.advantageItem}>
+                    <FaCheckCircle className={styles.advantageIcon} />
+                    <div>
+                      <h4>{pt.title}</h4>
+                      <p>{pt.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </motion.div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* ════════ WHO WE ARE ════════ */}
-      <section className="section section--alt">
+      {/* ════════ 5. CONNECT STRIP + LEADERSHIP & RECOGNITION (Screenshot 1) ════════ */}
+      <div className={styles.connectStrip}>
+        <div className={`container ${styles.connectInner}`}>
+          <span className={styles.connectLabel}>CONNECT WITH XTS</span>
+          <div className={styles.connectPills}>
+            <a href="https://wa.me/918105974986" target="_blank" rel="noreferrer" className={`${styles.cPill} ${styles.cWhatsapp}`}>
+              <FaWhatsapp /> WhatsApp
+            </a>
+            <a href="mailto:contact@xclusivetalentsolutions.com" className={`${styles.cPill} ${styles.cEmail}`}>
+              <FaEnvelope /> Email Desk
+            </a>
+            <a href="tel:+918105974986" className={`${styles.cPill} ${styles.cPhone}`}>
+              <FaPhone /> +91 81059 74986
+            </a>
+            <Link to="/tech-surge" className={`${styles.cPill} ${styles.cSurge}`}>
+              <FaBolt /> Tech &amp; AI Surge
+            </Link>
+            <a href="#leadership" className={`${styles.cPill} ${styles.cLinkedin}`}>
+              <FaLinkedin /> Leadership Network
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <section className={`section section--dark ${styles.leadershipSection}`} id="leadership">
         <div className="container">
           <motion.div
-            className="section-heading"
+            className="section-heading section-heading--light"
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             variants={fadeUp}
           >
-            <div className="accent-line" />
-            <h2>On-Demand Talent. Exceptional Delivery.</h2>
+            <span className="eyebrow eyebrow--light">Recognition &amp; Global Leadership</span>
+            <h2>
+              Award-Winning <em>Executive Pedigree</em>
+            </h2>
             <p>
-              At Xclusive Talent Solutions, we combine deep regional market
-              intelligence with rigorous behavioral and competency assessments
-              to build teams that deliver immediate, measurable business impact.
+              Anchored by cross-continental leadership spanning APAC, India, the US, and Canada.
             </p>
           </motion.div>
 
-          <motion.div
-            className="grid-4"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={stagger}
-          >
-            {valuePillars.map((p, i) => (
-              <motion.div key={i} className={`card ${styles.pillarCard}`} variants={fadeUp}>
-                <span className={styles.pillarIcon}>{p.icon}</span>
-                <h3>{p.title}</h3>
-                <p>{p.desc}</p>
-              </motion.div>
-            ))}
-          </motion.div>
+          <div className={styles.leadershipGrid}>
+            {/* Founder Card with Real PPTX Portrait & Corner Medal Badge (Screenshot 1 style) */}
+            <motion.div
+              className={styles.leaderDarkCard}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              <div className={styles.leaderPortraitCol}>
+                <div className={styles.portraitWrap}>
+                  <img src="/assets/images/founder-ramani.png" alt="Ramani Amar" />
+                  <span className={styles.cornerBadge} title="Award-Winning HR Leader">
+                    <FaTrophy size={16} />
+                  </span>
+                </div>
+              </div>
+              <div className={styles.leaderInfoCol}>
+                <div className={styles.awardPills}>
+                  <span className={styles.awardPill}>
+                    <FaTrophy size={11} /> Most Iconic HR Leader (World HRD Congress 2024)
+                  </span>
+                  <span className={styles.awardPill}>
+                    <FaMedal size={11} /> HR Director of the Year (2021)
+                  </span>
+                </div>
+                <h3>Ramani Amar</h3>
+                <p className={styles.leaderSub}>APAC &amp; India Leadership · Ex-Star Alliance · WPP · McCann</p>
+                <p className={styles.leaderBio}>
+                  With <strong>20+ years of APAC &amp; India talent leadership</strong> at global
+                  powerhouses, Ramani has partnered directly with CEOs across 10+ markets to
+                  build transformational C-Suite, tech, digital, and creative teams using precision
+                  competency and behavioral casting.
+                </p>
+                <div className={styles.leaderMiniStats}>
+                  <div><strong>20+ Yrs</strong><span>APAC &amp; India TA</span></div>
+                  <div><strong>10+</strong><span>Global Markets</span></div>
+                  <div><strong>C-Suite</strong><span>To Niche Tech</span></div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* North America Managing Partner Card */}
+            <motion.div
+              className={styles.partnerDarkCard}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.12 }}
+            >
+              <div className={styles.partnerTop}>
+                <span className={styles.partnerIcon}><FaGlobe size={22} /></span>
+                <span className={styles.cornerBadgeAlt}><FaUsers size={15} /></span>
+              </div>
+              <span className={styles.partnerEyebrow}>NORTH AMERICA DESK</span>
+              <h3>Canadian Managing Partner</h3>
+              <p className={styles.partnerSub}>US &amp; Canadian Commercial Footprint · Ex-Deloitte</p>
+              <p className={styles.partnerBio}>
+                Bringing a distinguished background spanning global consulting (<strong>Deloitte</strong>),
+                enterprise telecommunications, and digital learning ecosystems, our Canadian Managing
+                Partner connects US and Canadian enterprises with high-performing global teams.
+              </p>
+              <ul className={styles.partnerTags}>
+                <li>US &amp; Canada Executive Network</li>
+                <li>Cross-Border EOR &amp; Advisory</li>
+                <li>Enterprise &amp; Scale-Up Delivery</li>
+              </ul>
+            </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* ════════ ENGAGEMENT MODELS ════════ */}
+      {/* ════════ 6. LIVE ACTIVE JOB OPENINGS PREVIEW + TESTIMONIALS & PARTNERS ════════ */}
       <section className="section">
         <div className="container">
-          <motion.div
-            className="section-heading"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-          >
-            <div className="accent-line" />
-            <h2>Our Recruitment &amp; Workforce Services</h2>
-            <p>
-              Flexible engagement models that adapt to your exact workforce
-              strategy — from leadership headhunting to cross-border EOR.
-            </p>
-          </motion.div>
-
-          <motion.div
-            className="grid-2"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={stagger}
-          >
-            {engagementModels.map((m, i) => (
-              <motion.div key={i} className={`card ${styles.modelCard}`} variants={fadeUp}>
-                <span className={styles.modelTag}>{m.tag}</span>
-                <h3>{m.title}</h3>
-                <p>{m.desc}</p>
-                <ul>
-                  {m.bullets.map((b, j) => (
-                    <li key={j}><span className={styles.bullet}>✓</span> {b}</li>
-                  ))}
-                </ul>
-              </motion.div>
-            ))}
-          </motion.div>
-
-          <div className={styles.modelsCta}>
-            <Link to="/services" className="btn btn-outline">
-              View All Services <FaArrowRight size={13} />
+          <div className={styles.jobsHeaderRow}>
+            <div>
+              <span className="eyebrow">Active Mandates</span>
+              <h2 className={styles.leftHeading}>Current <em>Open Positions</em></h2>
+            </div>
+            <Link to="/jobs" className="btn btn-outline">
+              View All Open Roles <FaArrowRight size={13} />
             </Link>
           </div>
-        </div>
-      </section>
 
-      {/* ════════ TALENT POOL ════════ */}
-      <section className="section section--alt">
-        <div className="container">
-          <motion.div
-            className="section-heading"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-          >
-            <div className="accent-line" />
-            <h2>Specialized Talent Pool</h2>
-            <p>From niche technical experts to transformational executives — we deliver across every domain.</p>
-          </motion.div>
-
-          <motion.div
-            className={styles.domainGrid}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={stagger}
-          >
-            {talentDomains.map((d, i) => (
-              <motion.span key={i} className={styles.domainTag} variants={fadeUp}>
-                {d}
-              </motion.span>
+          <div className={styles.previewJobsGrid}>
+            {featuredJobs.map(job => (
+              <motion.div
+                key={job._id}
+                className={styles.previewJobCard}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+              >
+                <div className={styles.jobBadges}>
+                  <span className={styles.jobTypePill}>{job.type}</span>
+                  <span className={styles.jobCatPill}>{job.category}</span>
+                </div>
+                <h3>{job.title}</h3>
+                <div className={styles.jobMetaList}>
+                  <span><FaMapMarkerAlt size={12} /> {job.location}</span>
+                  <span><FaClock size={12} /> {job.experience}</span>
+                  <span><FaBriefcase size={12} /> {job.salaryRange}</span>
+                </div>
+                <Link to={`/candidates?role=${encodeURIComponent(job.title)}`} className={styles.applyLink}>
+                  Apply / Submit Profile <FaArrowRight size={12} />
+                </Link>
+              </motion.div>
             ))}
-          </motion.div>
-        </div>
-      </section>
+          </div>
 
-      {/* ════════ LEADERSHIP ════════ */}
-      <section className="section">
-        <div className="container">
-          <motion.div
-            className="section-heading"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-          >
-            <div className="accent-line" />
-            <h2>Founder &amp; Leadership Pedigree</h2>
-          </motion.div>
-
-          <motion.div
-            className={styles.leaderCard}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-          >
-            <div className={styles.leaderAvatar}>
-              <span>RA</span>
-            </div>
-            <div className={styles.leaderContent}>
-              <div className={styles.leaderMeta}>
-                <span className={styles.leaderBadge}>
-                  <FaTrophy size={12} /> World HRD Congress Most Iconic HR Leader 2024
-                </span>
-                <span className={styles.leaderBadge}>
-                  <FaStar size={12} /> HR Director of the Year 2021
-                </span>
-              </div>
-              <h3>Ramani Amar</h3>
-              <p className={styles.leaderTitle}>Strategic Talent Leader — APAC & India</p>
+          {/* Client Testimonials & Hiring Partner Logos Showcase (Option C Ready) */}
+          <div className={styles.showcaseBox}>
+            <div className={styles.showcaseCol}>
+              <span className="eyebrow">Client Stories &amp; Testimonials</span>
+              <h3>Hear Directly From Hiring Leaders</h3>
               <p>
-                An award-winning Talent Acquisition leader with <strong>20+ years of experience</strong> at
-                global powerhouses including <em>Star Alliance, WPP, and McCann</em>. With a track record
-                spanning 10+ cross-border markets and C-Suite to niche tech & creative search, Ramani
-                brings executive-level insight and behavioral precision to every mandate.
+                Verified client stories (written &amp; video testimonials) and measurable
+                hiring outcomes will be featured here as client media assets are onboarded.
               </p>
-              <div className={styles.leaderStats}>
-                <div><strong>20+ Yrs</strong><span>APAC & India leadership</span></div>
-                <div><strong>10+ Markets</strong><span>Cross-border hiring</span></div>
-                <div><strong>C-Suite</strong><span>To niche tech & creative</span></div>
-              </div>
+              <Link to="/hire" className={styles.inlineAction}>
+                Partner With Us <FaArrowRight size={12} />
+              </Link>
             </div>
-          </motion.div>
+            <div className={styles.showcaseCol}>
+              <span className="eyebrow">Hiring Partner Showcase</span>
+              <h3>Trusted Across High-Growth Sectors</h3>
+              <div className={styles.sectorPills}>
+                <span>Technology &amp; AI</span>
+                <span>Global Consulting</span>
+                <span>Media &amp; Creative</span>
+                <span>Enterprise Telecom</span>
+                <span>Digital Learning</span>
+                <span>FinTech &amp; SaaS</span>
+              </div>
+              <p className={styles.partnerNote}>
+                Client partner logos will be showcased here upon brand clearance.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* ════════ TESTIMONIALS PLACEHOLDER ════════ */}
-      <section className="section section--alt">
-        <div className="container">
-          <motion.div
-            className="section-heading"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-          >
-            <div className="accent-line" />
-            <h2>Client Testimonials</h2>
-            <p>Hear from the leaders we've partnered with.</p>
-          </motion.div>
-          <motion.div
-            className={styles.testimonialPlaceholder}
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-          >
-            <p>✦ Testimonials will be displayed here once client content is received. ✦</p>
-            <p className="text-muted" style={{ fontSize: '0.875rem', marginTop: '0.5rem' }}>
-              Hiring Partner logos will also appear in this section.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ════════ CTA BANNER ════════ */}
+      {/* ════════ 7. HIGH-IMPACT FINAL CTA ════════ */}
       <section className={styles.ctaBanner}>
         <div className="container">
           <motion.div
@@ -369,14 +671,22 @@ export default function Home() {
             viewport={{ once: true }}
             variants={fadeUp}
           >
-            <h2>Ready to Scale Your Team?</h2>
+            <span className="eyebrow eyebrow--light">Ready to Scale Your Team?</span>
+            <h2>
+              Let&rsquo;s Build Your{' '}
+              <em>Dream Team</em>
+            </h2>
             <p>
               Partner with Xclusive Talent Solutions for agile, tailored hiring across
-              leadership, tech, creative, and remote workforce solutions.
+              leadership, creative, tech, and compliant remote workforces.
             </p>
             <div className={styles.ctaBtns}>
-              <Link to="/hire"       className="btn btn-primary">Hire Talent Now</Link>
-              <Link to="/candidates" className="btn btn-outline-white">I'm Looking for Work</Link>
+              <Link to="/hire" className="btn btn-primary">
+                Request Talent Shortlist <FaArrowRight size={13} />
+              </Link>
+              <Link to="/candidates" className="btn btn-outline-white">
+                Register as a Candidate
+              </Link>
             </div>
           </motion.div>
         </div>
