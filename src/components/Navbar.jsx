@@ -2,14 +2,13 @@ import { useState, useEffect } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { FaBars, FaTimes, FaArrowRight, FaBolt } from 'react-icons/fa'
-import { CANDIDATE_FORM_URL } from '../config/links'
 import styles from './Navbar.module.css'
 
 const navLinks = [
   { label: 'Home',       to: '/' },
   { label: 'Services',   to: '/services' },
   { label: 'Open Roles', to: '/jobs' },
-  { label: 'Candidates', href: CANDIDATE_FORM_URL },
+  { label: 'Candidates', to: '/candidates' },
   { label: 'Contact',    to: '/contact' },
 ]
 
@@ -38,30 +37,17 @@ export default function Navbar() {
         {/* Desktop Nav */}
         <nav className={styles.desktopNav} aria-label="Main navigation">
           {navLinks.map(l => (
-            l.href ? (
-              <a
-                key={l.label}
-                href={l.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.navLink}
-              >
-                {l.label}
-                <span className={styles.activeDot} aria-hidden="true" />
-              </a>
-            ) : (
-              <NavLink
-                key={l.to}
-                to={l.to}
-                end={l.to === '/'}
-                className={({ isActive }) =>
-                  `${styles.navLink} ${isActive ? styles.active : ''}`
-                }
-              >
-                {l.label}
-                <span className={styles.activeDot} aria-hidden="true" />
-              </NavLink>
-            )
+            <NavLink
+              key={l.to}
+              to={l.to}
+              end={l.to === '/'}
+              className={({ isActive }) =>
+                `${styles.navLink} ${isActive ? styles.active : ''}`
+              }
+            >
+              {l.label}
+              <span className={styles.activeDot} aria-hidden="true" />
+            </NavLink>
           ))}
         </nav>
 
@@ -99,30 +85,17 @@ export default function Navbar() {
             transition={{ duration: 0.25 }}
           >
             {navLinks.map(l => (
-              l.href ? (
-                <a
-                  key={l.label}
-                  href={l.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.mobileLink}
-                  onClick={() => setIsOpen(false)}
-                >
-                  {l.label}
-                </a>
-              ) : (
-                <NavLink
-                  key={l.to}
-                  to={l.to}
-                  end={l.to === '/'}
-                  className={({ isActive }) =>
-                    `${styles.mobileLink} ${isActive ? styles.active : ''}`
-                  }
-                  onClick={() => setIsOpen(false)}
-                >
-                  {l.label}
-                </NavLink>
-              )
+              <NavLink
+                key={l.to}
+                to={l.to}
+                end={l.to === '/'}
+                className={({ isActive }) =>
+                  `${styles.mobileLink} ${isActive ? styles.active : ''}`
+                }
+                onClick={() => setIsOpen(false)}
+              >
+                {l.label}
+              </NavLink>
             ))}
             <div className={styles.mobileCtas}>
               <Link to="/tech-surge" className="btn btn-outline-white" onClick={() => setIsOpen(false)}>

@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import axios from 'axios'
-import { CANDIDATE_FORM_URL } from '../config/links'
 import {
   FaArrowRight, FaStar, FaTrophy, FaGlobe, FaCheckCircle,
   FaWhatsapp, FaEnvelope, FaPhone, FaBolt, FaLinkedin,
@@ -623,9 +622,9 @@ export default function Home() {
                   <span><FaClock size={12} /> {job.experience}</span>
                   <span><FaBriefcase size={12} /> {job.salaryRange}</span>
                 </div>
-                <a href={CANDIDATE_FORM_URL} target="_blank" rel="noopener noreferrer" className={styles.applyLink}>
+                <Link to={`/candidates?role=${encodeURIComponent(job.title)}`} className={styles.applyLink}>
                   Apply / Submit Profile <FaArrowRight size={12} />
-                </a>
+                </Link>
               </motion.div>
             ))}
           </div>
@@ -685,9 +684,9 @@ export default function Home() {
               <Link to="/hire" className="btn btn-primary">
                 Request Talent Shortlist <FaArrowRight size={13} />
               </Link>
-              <a href={CANDIDATE_FORM_URL} target="_blank" rel="noopener noreferrer" className="btn btn-outline-white">
+              <Link to="/candidates" className="btn btn-outline-white">
                 Register as a Candidate
-              </a>
+              </Link>
             </div>
           </motion.div>
         </div>
