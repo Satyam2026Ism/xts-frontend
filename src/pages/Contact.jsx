@@ -6,6 +6,7 @@ import { useState } from 'react'
 import toast from 'react-hot-toast'
 import axios from 'axios'
 import { FaPhone, FaEnvelope, FaWhatsapp, FaMapMarkerAlt, FaPaperPlane } from 'react-icons/fa'
+import { CANDIDATE_FORM_URL } from '../config/links'
 import styles from './Contact.module.css'
 
 const fadeUp = {
@@ -87,7 +88,7 @@ export default function Contact() {
               <div className={styles.quickLinks}>
                 <p className={styles.quickLabel}>Quick Actions</p>
                 <a href="/hire"       className={styles.quickLink}>→ I want to hire talent</a>
-                <a href="/candidates" className={styles.quickLink}>→ I'm looking for a job</a>
+                <a href={CANDIDATE_FORM_URL} target="_blank" rel="noopener noreferrer" className={styles.quickLink}>→ I'm looking for a job</a>
                 <a href="/jobs"       className={styles.quickLink}>→ Browse open positions</a>
               </div>
             </motion.div>

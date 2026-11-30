@@ -2,6 +2,7 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import axios from 'axios'
+import { CANDIDATE_FORM_URL } from '../config/links'
 import {
   FaMapMarkerAlt, FaBriefcase, FaClock,
   FaArrowRight, FaFilter, FaSearch
@@ -208,12 +209,14 @@ export default function JobOpenings() {
                       ))}
                     </div>
                     <div className={styles.jobActions}>
-                      <Link
-                        to={`/candidates?role=${encodeURIComponent(job.title)}`}
+                      <a
+                        href={CANDIDATE_FORM_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="btn btn-primary"
                       >
                         Apply Now <FaArrowRight size={12} />
-                      </Link>
+                      </a>
                       <Link to="/contact" className="btn btn-outline">Enquire</Link>
                     </div>
                   </motion.div>
@@ -228,9 +231,9 @@ export default function JobOpenings() {
           >
             <h3>Don&rsquo;t see the exact mandate?</h3>
             <p>Many of our senior searches are confidential. Submit your profile and our team will match you proactively.</p>
-            <Link to="/candidates" className="btn btn-primary">
+            <a href={CANDIDATE_FORM_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
               Submit Confidential Profile <FaArrowRight size={12} />
-            </Link>
+            </a>
           </motion.div>
         </div>
       </section>

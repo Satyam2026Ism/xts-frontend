@@ -4,13 +4,33 @@ import { Toaster } from 'react-hot-toast'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import FloatingWhatsApp from './components/FloatingWhatsApp'
+import { CANDIDATE_FORM_URL } from './config/links'
 import Home from './pages/Home'
 import Services from './pages/Services'
 import Contact from './pages/Contact'
 import JobOpenings from './pages/JobOpenings'
 import LandingEmployers from './pages/LandingEmployers'
-import LandingCandidates from './pages/LandingCandidates'
 import LandingTechSurge from './pages/LandingTechSurge'
+
+function CandidateRedirect() {
+  useEffect(() => {
+    window.location.replace(CANDIDATE_FORM_URL)
+  }, [])
+
+  return (
+    <section style={{ padding: '140px 1rem 90px', textAlign: 'center', minHeight: '60vh' }}>
+      <h1 style={{ color: 'var(--azure-800)', marginBottom: '0.75rem' }}>
+        Redirecting to Candidate Application Form...
+      </h1>
+      <p style={{ color: 'var(--muted-text)', marginBottom: '1.5rem' }}>
+        If you are not redirected automatically, click the button below.
+      </p>
+      <a href={CANDIDATE_FORM_URL} className="btn btn-primary">
+        Open Candidate Google Form
+      </a>
+    </section>
+  )
+}
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -51,7 +71,7 @@ export default function App() {
           <Route path="/jobs"       element={<JobOpenings />} />
           <Route path="/contact"    element={<Contact />} />
           <Route path="/hire"       element={<LandingEmployers />} />
-          <Route path="/candidates" element={<LandingCandidates />} />
+          <Route path="/candidates" element={<CandidateRedirect />} />
           <Route path="/tech-surge" element={<LandingTechSurge />} />
         </Routes>
       </main>

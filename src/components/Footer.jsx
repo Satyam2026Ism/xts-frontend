@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { CANDIDATE_FORM_URL } from '../config/links'
 import {
   FaPhone, FaEnvelope, FaWhatsapp,
   FaLinkedin, FaGlobe, FaArrowRight, FaBolt
@@ -70,7 +71,7 @@ export default function Footer() {
           <h4><span className={styles.dash} /> Explore</h4>
           <Link to="/jobs">Active Job Openings</Link>
           <Link to="/hire">Employers Portal</Link>
-          <Link to="/candidates">Candidate Registration</Link>
+          <a href={CANDIDATE_FORM_URL} target="_blank" rel="noopener noreferrer">Candidate Registration</a>
           <Link to="/tech-surge">Tech &amp; AI Surge</Link>
           <Link to="/contact">Contact Us</Link>
         </div>
@@ -83,9 +84,9 @@ export default function Footer() {
               <span>Hire Talent</span>
               <FaArrowRight size={13} />
             </Link>
-            <Link to="/candidates" className={styles.actionSecondary}>
+            <a href={CANDIDATE_FORM_URL} target="_blank" rel="noopener noreferrer" className={styles.actionSecondary}>
               Submit Your CV / Profile
-            </Link>
+            </a>
             <Link to="/tech-surge" className={styles.actionSecondary}>
               <FaBolt size={12} /> Tech &amp; AI Surge
             </Link>
