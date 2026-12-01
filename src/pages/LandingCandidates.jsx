@@ -5,6 +5,7 @@ import {
   FaGlobe, FaBriefcase, FaUserTie, FaWhatsapp
 } from 'react-icons/fa'
 import { CANDIDATE_FORM_URL } from '../config/links'
+import SeoHead from '../components/SeoHead'
 import styles from './LandingCandidates.module.css'
 
 const fadeUp = {
@@ -41,6 +42,11 @@ export default function LandingCandidates() {
 
   return (
     <>
+      <SeoHead
+        title="For Candidates — Join the XTS Talent Network"
+        description="Connect with high-growth leaders and global teams across APAC, India, and North America for discreet leadership, tech, AI, product, and remote roles."
+        path="/candidates"
+      />
       {/* ════════ HERO BANNER ════════ */}
       <section className={styles.hero}>
         <div className="container">

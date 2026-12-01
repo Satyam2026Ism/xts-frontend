@@ -6,7 +6,8 @@ import { useState } from 'react'
 import toast from 'react-hot-toast'
 import axios from 'axios'
 import { Link } from 'react-router-dom'
-import { FaArrowRight, FaCheckCircle } from 'react-icons/fa'
+import { FaArrowRight, FaCheckCircle, FaWhatsapp } from 'react-icons/fa'
+import SeoHead from '../components/SeoHead'
 import styles from './LandingEmployers.module.css'
 
 const fadeUp = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } }
@@ -39,6 +40,7 @@ const countries = [
 
 export default function LandingEmployers() {
   const [loading, setLoading] = useState(false)
+  const [submitted, setSubmitted] = useState(false)
   const { register, handleSubmit, reset, formState: { errors } } = useForm({ resolver: zodResolver(schema) })
 
   const onSubmit = async (data) => {
@@ -46,6 +48,7 @@ export default function LandingEmployers() {
     try {
       await axios.post('/api/leads/employer', data)
       toast.success('Thank you! Our team will be in touch within 24 hours.')
+      setSubmitted(true)
       reset()
     } catch {
       toast.error('Something went wrong. Please email us directly.')
@@ -56,6 +59,11 @@ export default function LandingEmployers() {
 
   return (
     <>
+      <SeoHead
+        title="For Employers — Precision Hiring & Global EOR"
+        description="Partner with Xclusive Talent Solutions for retained executive search, zero-risk contingency hiring, contract staff augmentation, and compliant Global EOR across India, APAC, and North America."
+        path="/hire"
+      />
       <section className={styles.hero}>
         <div className="container">
           <motion.div className={styles.heroInner} initial="hidden" animate="visible" variants={stagger}>
@@ -96,7 +104,25 @@ export default function LandingEmployers() {
                 <h2>Start Your Search</h2>
                 <p>Tell us what you need — we will respond within 24 hours.</p>
               </div>
-              <form onSubmit={handleSubmit(onSubmit)} noValidate>
+              {submitted ? (
+                <div className="form-success-box">
+                  <span className="form-success-icon"><FaCheckCircle /></span>
+                  <h3>Hiring Brief Received</h3>
+                  <p>
+                    Thank you! An XTS talent advisor will review your hiring mandate and
+                    reach out within 24 hours.
+                  </p>
+                  <div className="form-success-actions">
+                    <button type="button" className="btn btn-primary" onClick={() => setSubmitted(false)}>
+                      Submit Another Role
+                    </button>
+                    <a href="https://wa.me/918105974986" target="_blank" rel="noreferrer" className="btn btn-outline">
+                      <FaWhatsapp /> Chat on WhatsApp
+                    </a>
+                  </div>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit(onSubmit)} noValidate>
                 <div className={styles.formRow}>
                   <div className="form-group">
                     <label>Your Name *</label>
@@ -169,6 +195,7 @@ export default function LandingEmployers() {
                 </button>
                 <p className={styles.formNote}>We respond within 24 hours. No spam, ever.</p>
               </form>
+              )}
             </motion.div>
           </motion.div>
         </div>

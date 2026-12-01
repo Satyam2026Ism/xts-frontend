@@ -6,6 +6,7 @@ import {
   FaMapMarkerAlt, FaBriefcase, FaClock,
   FaArrowRight, FaFilter, FaSearch
 } from 'react-icons/fa'
+import SeoHead from '../components/SeoHead'
 import styles from './JobOpenings.module.css'
 
 const fadeUp = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.42 } } }
@@ -95,8 +96,38 @@ export default function JobOpenings() {
     return catOk && typeOk && searchOk
   })
 
+  const jobsSchema = jobs.length > 0 ? {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: jobs.map((j, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      item: {
+        '@type': 'JobPosting',
+        title: j.title,
+        description: j.description || j.title,
+        employmentType: j.type === 'Contract' ? 'CONTRACTOR' : 'FULL_TIME',
+        hiringOrganization: {
+          '@type': 'Organization',
+          name: 'Xclusive Talent Solutions LLP',
+          sameAs: 'https://xts-frontend.netlify.app',
+        },
+        jobLocation: {
+          '@type': 'Place',
+          address: { '@type': 'PostalAddress', addressLocality: j.location },
+        },
+      },
+    })),
+  } : null
+
   return (
     <>
+      <SeoHead
+        title="Active Job Openings & Executive Mandates"
+        description="Browse live leadership, AI/ML, full-stack, cloud, UX/UI, and agile product roles across India, APAC, and North America at Xclusive Talent Solutions."
+        path="/jobs"
+        jsonLd={jobsSchema}
+      />
       <section className={styles.pageHeader}>
         <div className="container">
           <motion.div

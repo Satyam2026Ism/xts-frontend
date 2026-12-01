@@ -663,7 +663,7 @@
 .cEmail    { background: var(--azure-700); }
 .cPhone    { background: var(--green-700); }
 .cSurge    { background: #012c32; }
-.cLinkedin { background: #0a66c2; }
+.cRoles    { background: var(--azure-500); }
 
 .leadershipGrid {
   display: grid;
@@ -980,6 +980,167 @@
 }
 .partnerNote { font-size: 0.8rem !important; font-style: italic; }
 
+/* ── MARQUEE BAR ────────────────────────────────────────────── */
+.marqueeBar {
+  position: relative;
+  z-index: 2;
+  margin-top: 3.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 20, 24, 0.45);
+  overflow: hidden;
+  padding: 0.9rem 0;
+}
+
+.marqueeTrack {
+  display: flex;
+  gap: 2.25rem;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+.marqueeBar:hover .marqueeTrack { animation-play-state: paused; }
+
+@keyframes marqueeScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marqueeChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.84);
+  white-space: nowrap;
+}
+
+.marqueeDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green-500);
+}
+
+/* ── INTERACTIVE MODEL SPOTLIGHT BAR ────────────────────────── */
+.spotlightBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  background: #ffffff;
+  border: 1.5px solid var(--azure-100);
+  border-radius: 16px;
+  padding: 1.15rem 1.5rem;
+  margin-bottom: 1.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.spotlightMain {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.spotlightCode {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--green-700);
+}
+.spotlightMain strong {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--azure-800);
+}
+
+.spotlightMeta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(120px, 1fr));
+  gap: 1.1rem;
+  flex: 1;
+}
+.spotlightMeta div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--border-gray);
+}
+.spotlightMeta span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted-text);
+}
+.spotlightMeta strong {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--azure-800);
+}
+
+/* ── TESTIMONIALS & OUTCOME METRICS ─────────────────────────── */
+.testimonialsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.testimonialCard {
+  background: var(--off-white);
+  border: 1px solid var(--border-gray);
+  border-radius: 18px;
+  padding: 1.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.quoteIcon {
+  color: var(--green-700);
+  font-size: 1.25rem;
+}
+.testimonialText {
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--body-text);
+  flex: 1;
+}
+.testimonialAuthor strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--azure-800);
+}
+.testimonialAuthor span {
+  font-size: 0.78rem;
+  color: var(--muted-text);
+}
+
+.outcomeMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 0.35rem 0;
+}
+.outcomeMetrics div {
+  background: var(--azure-50);
+  border-radius: 10px;
+  padding: 0.75rem 0.65rem;
+  text-align: center;
+}
+.outcomeMetrics strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--azure-800);
+  line-height: 1.1;
+}
+.outcomeMetrics span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted-text);
+}
+
 /* ── 7. CTA BANNER ────────────────────────────────────────────── */
 .ctaBanner {
   background: linear-gradient(135deg, var(--azure-800) 0%, var(--azure-700) 55%, #1d4a26 100%);
@@ -1020,8 +1181,9 @@
   .heroPillars { grid-template-columns: repeat(2, 1fr); }
   .floatingCard { left: 16px; right: 16px; max-width: none; }
   .advantageSplit { grid-template-columns: 1fr; gap: 2.5rem; }
-  .previewJobsGrid { grid-template-columns: 1fr; }
+  .previewJobsGrid, .testimonialsGrid { grid-template-columns: 1fr; }
   .showcaseBox { grid-template-columns: 1fr; padding: 1.25rem; }
+  .spotlightMeta { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 640px) {

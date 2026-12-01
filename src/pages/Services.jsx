@@ -4,6 +4,7 @@ import {
   FaCheckCircle, FaArrowRight, FaGlobe,
   FaBriefcase, FaUserTie, FaCode, FaBuilding
 } from 'react-icons/fa'
+import SeoHead from '../components/SeoHead'
 import styles from './Services.module.css'
 
 const fadeUp = {
@@ -95,8 +96,30 @@ const roles = [
 ]
 
 export default function Services() {
+  const serviceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    serviceType: 'Executive Search, Recruitment & Employer of Record (EOR)',
+    provider: { '@type': 'EmploymentAgency', name: 'Xclusive Talent Solutions LLP' },
+    areaServed: ['India', 'APAC', 'North America'],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'XTS Recruitment & Workforce Models',
+      itemListElement: models.map(m => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: m.title, description: m.desc },
+      })),
+    },
+  }
+
   return (
     <>
+      <SeoHead
+        title="Recruitment Services & Global EOR Models"
+        description="Explore XTS engagement models: Direct Contingency Search, Leadership & Discreet Retained Search, Contract Staff Augmentation, and Remote Workforce / EOR across India, APAC, and North America."
+        path="/services"
+        jsonLd={serviceSchema}
+      />
       <section className={styles.pageHeader}>
         <div className="container">
           <motion.div
@@ -163,6 +186,60 @@ export default function Services() {
               </motion.div>
             ))}
           </div>
+
+          {/* Model Comparison Matrix (UX + GEO structured citation block) */}
+          <motion.div
+            className={styles.compareWrap}
+            initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}
+          >
+            <div className={styles.compareHeader}>
+              <h3>Quick Comparison: Which Model Fits Your Mandate?</h3>
+              <p>Compare speed, commercial structure, and compliance ownership side-by-side.</p>
+            </div>
+            <div className={styles.tableScroll}>
+              <table className={styles.compareTable}>
+                <thead>
+                  <tr>
+                    <th>Engagement Model</th>
+                    <th>Best For</th>
+                    <th>Fee Structure</th>
+                    <th>Shortlist Speed</th>
+                    <th>Payroll &amp; Compliance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Direct Contingency Search</strong></td>
+                    <td>Active specialist &amp; mid-senior hiring</td>
+                    <td>Zero upfront — fee only on hire</td>
+                    <td>3–7 business days</td>
+                    <td>Client entity</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Leadership &amp; Retained Search</strong></td>
+                    <td>C-Suite, VP &amp; confidential succession</td>
+                    <td>Dedicated executive mandate</td>
+                    <td>2–3 weeks curated slate</td>
+                    <td>Client entity</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Contract &amp; Staff Augmentation</strong></td>
+                    <td>AI, tech, QA, UX/UI &amp; sprint scaling</td>
+                    <td>Flexible monthly / hourly</td>
+                    <td>48 hours (Tech Surge)</td>
+                    <td>Managed contractor</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Remote Workforce &amp; EOR</strong></td>
+                    <td>Cross-border teams without local entity</td>
+                    <td>Managed XTS payroll</td>
+                    <td>Fast onboarding</td>
+                    <td>100% XTS statutory care</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </motion.div>
         </div>
       </section>
 

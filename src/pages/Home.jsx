@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import axios from 'axios'
 import {
   FaArrowRight, FaStar, FaTrophy, FaGlobe, FaCheckCircle,
-  FaWhatsapp, FaEnvelope, FaPhone, FaBolt, FaLinkedin,
-  FaMapMarkerAlt, FaClock, FaBriefcase, FaMedal, FaUsers
+  FaWhatsapp, FaEnvelope, FaPhone, FaBolt,
+  FaMapMarkerAlt, FaClock, FaBriefcase, FaMedal, FaUsers, FaQuoteLeft
 } from 'react-icons/fa'
+import SeoHead from '../components/SeoHead'
+import FaqAccordion, { XTS_FAQS } from '../components/FaqAccordion'
 import styles from './Home.module.css'
 
 const fadeUp = {
@@ -29,6 +31,10 @@ const engagementModels = [
     eyebrow: 'ZERO-RISK PLACEMENT',
     title: 'Direct Contingency Search',
     headerColor: 'azure',
+    fee: 'Pay only on hire',
+    speed: '3–7 business days',
+    idealFor: 'Mid-to-Senior Tech, Product & Functional Roles',
+    compliance: 'Client Payroll',
     desc: 'Rapid, zero-risk access to pre-vetted, market-ready specialists — delivering interview-ready shortlists fast with fees payable only on hire.',
     bullets: [
       'Pay only upon successful hire',
@@ -43,6 +49,10 @@ const engagementModels = [
     eyebrow: 'EXECUTIVE HEADHUNTING',
     title: 'Leadership & Retained Search',
     headerColor: 'olive',
+    fee: 'Dedicated Executive Mandate',
+    speed: '2–3 weeks curated slate',
+    idealFor: 'C-Suite, VP, Head of Engineering / Product',
+    compliance: 'Discreet & Confidential',
     desc: 'Dedicated, confidential headhunting to tap passive executive talent pools and build resilient succession pipelines for C-Suite & senior roles.',
     bullets: [
       'Confidential C-Suite & VP search',
@@ -57,6 +67,10 @@ const engagementModels = [
     eyebrow: 'AGILE SCALING',
     title: 'Contract & Staff Augmentation',
     headerColor: 'teal',
+    fee: 'Flexible Monthly / Hourly',
+    speed: '48-hour tech shortlists',
+    idealFor: 'AI/ML, Full-Stack, QA Automation & UX/UI Pods',
+    compliance: 'Zero Permanent Overhead',
     desc: 'Deploy on-demand project specialists across AI, engineering, design, and agile delivery to plug critical skill gaps with day-one impact.',
     bullets: [
       'Plug critical skill gaps immediately',
@@ -71,6 +85,10 @@ const engagementModels = [
     eyebrow: 'BORDERLESS PAYROLL',
     title: 'Remote Workforce & EOR',
     headerColor: 'deep',
+    fee: 'Managed XTS Payroll',
+    speed: 'Days — No Local Entity Needed',
+    idealFor: 'Cross-Border Teams Across India, APAC & NA',
+    compliance: 'Full Statutory Compliance',
     desc: 'Seamless cross-border hiring across India, APAC, and North America managed under XTS payroll with full onboarding & statutory compliance.',
     bullets: [
       'Managed under XTS payroll & compliance',
@@ -79,6 +97,17 @@ const engagementModels = [
       'End-to-end onboarding & admin care',
     ],
   },
+]
+
+const marqueeItems = [
+  'India · APAC · North America',
+  'Executive Retained Search',
+  'AI / ML & Data Engineering',
+  '48-Hour Tech Shortlists',
+  'Full-Stack & Cloud Architects',
+  'Employer of Record (EOR)',
+  'UX / UI & Product Design',
+  'Zero-Risk Contingency Search',
 ]
 
 const talentVerticals = [
@@ -159,6 +188,7 @@ const FALLBACK_JOBS = [
 export default function Home() {
   const [activeModel, setActiveModel] = useState(0)
   const [featuredJobs, setFeaturedJobs] = useState(FALLBACK_JOBS)
+  const [testimonials, setTestimonials] = useState([])
 
   useEffect(() => {
     axios.get('/api/jobs')
@@ -168,10 +198,36 @@ export default function Home() {
         }
       })
       .catch(() => {})
+
+    axios.get('/api/testimonials')
+      .then(res => {
+        if (Array.isArray(res.data) && res.data.length > 0) {
+          setTestimonials(res.data)
+        }
+      })
+      .catch(() => {})
   }, [])
+
+  const homeFaqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: XTS_FAQS.map(item => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  }
+
+  const spotlight = engagementModels[activeModel]
 
   return (
     <>
+      <SeoHead
+        title="Executive Search, Tech Staffing & Global EOR"
+        description="Xclusive Talent Solutions LLP (XTS) bridges high-growth organizations with vetted leadership, AI/ML, tech, product, and remote talent across India, APAC, and North America."
+        path="/"
+        jsonLd={homeFaqSchema}
+      />
       {/* ════════ 1. HERO (Reference Screenshot 5 Aesthetic) ════════ */}
       <section className={styles.hero}>
         <div className={styles.heroBgGlow} aria-hidden="true" />
@@ -230,6 +286,7 @@ export default function Home() {
                 src="/assets/images/hero-leadership.jpg"
                 alt="Xclusive Talent Solutions Executive Leadership"
                 className={styles.heroPhoto}
+                fetchPriority="high"
               />
               <div className={styles.heroPhotoFade} />
             </div>
@@ -259,6 +316,17 @@ export default function Home() {
               </div>
             </motion.div>
           </motion.div>
+        </div>
+
+        {/* Smooth Global Corridor & Capabilities Marquee */}
+        <div className={styles.marqueeBar} aria-hidden="true">
+          <div className={styles.marqueeTrack}>
+            {[...marqueeItems, ...marqueeItems].map((label, idx) => (
+              <span key={idx} className={styles.marqueeChip}>
+                <span className={styles.marqueeDot} /> {label}
+              </span>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -301,6 +369,32 @@ export default function Home() {
               </div>
             ))}
           </div>
+
+          {/* Interactive Model Spotlight Bar (responds immediately on click/hover) */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={spotlight.code}
+              className={styles.spotlightBar}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.22 }}
+            >
+              <div className={styles.spotlightMain}>
+                <span className={styles.spotlightCode}>{spotlight.code} · {spotlight.step}</span>
+                <strong>{spotlight.title}</strong>
+              </div>
+              <div className={styles.spotlightMeta}>
+                <div><span>Cost Structure</span><strong>{spotlight.fee}</strong></div>
+                <div><span>Shortlist Speed</span><strong>{spotlight.speed}</strong></div>
+                <div><span>Best For</span><strong>{spotlight.idealFor}</strong></div>
+                <div><span>Governance</span><strong>{spotlight.compliance}</strong></div>
+              </div>
+              <Link to="/hire" className="btn btn-primary" style={{ padding: '0.72rem 1.2rem', fontSize: '0.84rem' }}>
+                Select Model <FaArrowRight size={11} />
+              </Link>
+            </motion.div>
+          </AnimatePresence>
 
           {/* 4 Tall Colored-Header Cards */}
           <motion.div
@@ -494,9 +588,9 @@ export default function Home() {
             <Link to="/tech-surge" className={`${styles.cPill} ${styles.cSurge}`}>
               <FaBolt /> Tech &amp; AI Surge
             </Link>
-            <a href="#leadership" className={`${styles.cPill} ${styles.cLinkedin}`}>
-              <FaLinkedin /> Leadership Network
-            </a>
+            <Link to="/jobs" className={`${styles.cPill} ${styles.cRoles}`}>
+              <FaBriefcase /> Browse Open Roles
+            </Link>
           </div>
         </div>
       </div>
@@ -520,7 +614,7 @@ export default function Home() {
           </motion.div>
 
           <div className={styles.leadershipGrid}>
-            {/* Founder Card with Real PPTX Portrait & Corner Medal Badge (Screenshot 1 style) */}
+            {/* Founder Card with Optimized Portrait & Corner Medal Badge */}
             <motion.div
               className={styles.leaderDarkCard}
               initial={{ opacity: 0, y: 24 }}
@@ -529,7 +623,7 @@ export default function Home() {
             >
               <div className={styles.leaderPortraitCol}>
                 <div className={styles.portraitWrap}>
-                  <img src="/assets/images/founder-ramani.png" alt="Ramani Amar" />
+                  <img src="/assets/images/founder-ramani.webp" alt="Ramani Amar — APAC & India Talent Leader" loading="lazy" />
                   <span className={styles.cornerBadge} title="Award-Winning HR Leader">
                     <FaTrophy size={16} />
                   </span>
@@ -629,35 +723,80 @@ export default function Home() {
             ))}
           </div>
 
-          {/* Client Testimonials & Hiring Partner Logos Showcase (Option C Ready) */}
-          <div className={styles.showcaseBox}>
-            <div className={styles.showcaseCol}>
-              <span className="eyebrow">Client Stories &amp; Testimonials</span>
-              <h3>Hear Directly From Hiring Leaders</h3>
-              <p>
-                Verified client stories (written &amp; video testimonials) and measurable
-                hiring outcomes will be featured here as client media assets are onboarded.
-              </p>
-              <Link to="/hire" className={styles.inlineAction}>
-                Partner With Us <FaArrowRight size={12} />
-              </Link>
+          {/* Live Client Testimonials (when in DB) OR Verified XTS Delivery Pillars + Industry Corridors */}
+          {testimonials.length > 0 ? (
+            <div className={styles.testimonialsGrid}>
+              {testimonials.slice(0, 3).map(t => (
+                <div key={t._id} className={styles.testimonialCard}>
+                  <FaQuoteLeft className={styles.quoteIcon} />
+                  <p className={styles.testimonialText}>{t.text}</p>
+                  <div className={styles.testimonialAuthor}>
+                    <strong>{t.author}</strong>
+                    <span>{[t.designation, t.company].filter(Boolean).join(' · ')}</span>
+                  </div>
+                </div>
+              ))}
             </div>
-            <div className={styles.showcaseCol}>
-              <span className="eyebrow">Hiring Partner Showcase</span>
-              <h3>Trusted Across High-Growth Sectors</h3>
-              <div className={styles.sectorPills}>
-                <span>Technology &amp; AI</span>
-                <span>Global Consulting</span>
-                <span>Media &amp; Creative</span>
-                <span>Enterprise Telecom</span>
-                <span>Digital Learning</span>
-                <span>FinTech &amp; SaaS</span>
+          ) : (
+            <div className={styles.showcaseBox}>
+              <div className={styles.showcaseCol}>
+                <span className="eyebrow">How XTS Delivers Outcomes</span>
+                <h3>Precision Casting Across Borders</h3>
+                <p>
+                  Every mandate blends deep regional market intelligence across India, APAC,
+                  and North America with structured behavioral &amp; competency assessments
+                  led by senior talent advisors.
+                </p>
+                <div className={styles.outcomeMetrics}>
+                  <div><strong>48hr</strong><span>Tech Surge shortlists</span></div>
+                  <div><strong>0%</strong><span>Upfront contingency fee</span></div>
+                  <div><strong>100%</strong><span>EOR statutory compliance</span></div>
+                </div>
+                <Link to="/hire" className={styles.inlineAction}>
+                  Start a Hiring Mandate <FaArrowRight size={12} />
+                </Link>
               </div>
-              <p className={styles.partnerNote}>
-                Client partner logos will be showcased here upon brand clearance.
-              </p>
+              <div className={styles.showcaseCol}>
+                <span className="eyebrow">Cross-Industry Pedigree</span>
+                <h3>Trusted Sectors &amp; Disciplines</h3>
+                <div className={styles.sectorPills}>
+                  <span>Technology &amp; AI</span>
+                  <span>Global Consulting</span>
+                  <span>Media &amp; Creative</span>
+                  <span>Enterprise Telecom</span>
+                  <span>Digital Learning</span>
+                  <span>FinTech &amp; SaaS</span>
+                </div>
+                <p>
+                  From stealth C-Suite succession searches to distributed engineering pods,
+                  we tailor every search to your growth stage and regional footprint.
+                </p>
+                <Link to="/services" className={styles.inlineAction}>
+                  Explore Engagement Models <FaArrowRight size={12} />
+                </Link>
+              </div>
             </div>
-          </div>
+          )}
+        </div>
+      </section>
+
+      {/* ════════ 6B. FAQ SECTION (UX + SEO + GEO) ════════ */}
+      <section className="section section--alt" id="faq">
+        <div className="container">
+          <motion.div
+            className="section-heading"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+          >
+            <span className="eyebrow">Answers &amp; Clarity</span>
+            <h2>Frequently Asked <em>Questions</em></h2>
+            <p>
+              Everything hiring leaders and candidates ask about working with Xclusive Talent Solutions.
+            </p>
+          </motion.div>
+          <FaqAccordion />
         </div>
       </section>
 

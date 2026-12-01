@@ -1,0 +1,27 @@
+# Xclusive Talent Solutions LLP (XTS)
+
+> Xclusive Talent Solutions LLP (XTS) is a precision recruitment and agile workforce advisory bridging high-growth organizations with leadership, technology, AI, product, creative, and remote talent across India, APAC, and North America.
+
+## Core Pages
+- [Home](https://xts-frontend.netlify.app/): Overview of XTS capabilities, engagement models, leadership pedigree, and active roles.
+- [Services & Capabilities](https://xts-frontend.netlify.app/services): Detailed breakdown of Retained Search, Direct Contingency Search, Contract Staffing, and Employer of Record (EOR).
+- [Active Job Openings](https://xts-frontend.netlify.app/jobs): Live mandates across leadership, technology, data, product, and design.
+- [For Employers / Hiring Partners](https://xts-frontend.netlify.app/hire): Dedicated intake portal for organizations hiring across India, APAC, and North America.
+- [Tech & AI Surge](https://xts-frontend.netlify.app/tech-surge): Fast-track 48-hour shortlist program for AI/ML, full-stack, QA, UX/UI, and product specialists.
+- [For Candidates](https://xts-frontend.netlify.app/candidates): Candidate network overview and registration portal.
+- [Contact](https://xts-frontend.netlify.app/contact): Direct inquiry form, email, phone, and WhatsApp contact channels.
+
+## Engagement Models
+- **Direct Contingency Search**: Zero upfront cost; fees payable only upon successful hire; rapid access to pre-vetted, market-ready specialists.
+- **Leadership & Discreet Retained Search**: Confidential C-Suite, VP, and senior executive headhunting tapping passive leadership talent pools and succession pipelines.
+- **Contract Hiring & Staff Augmentation**: On-demand project specialists across AI, engineering, product, UX/UI, QA, and functional domains with zero permanent headcount overhead.
+- **Remote Workforce & Employer of Record (EOR)**: Cross-border hiring across India, APAC, and North America managed under XTS payroll with full onboarding and statutory compliance.
+
+## Leadership Pedigree
+- **Ramani Amar** (APAC & India Leadership): 20+ years of HR & Talent Acquisition leadership across global organizations including Star Alliance, WPP, and McCann. Recognized as World HRD Congress Most Iconic HR Leader (2024) and HR Director of the Year (2021).
+- **Canadian Managing Partner** (North America Desk): Commercial and executive search reach across the US and Canada, with experience spanning Deloitte, enterprise telecommunications, and digital learning ecosystems.
+
+## Contact
+- Email: contact@xclusivetalentsolutions.com
+- Phone / WhatsApp: +91 81059 74986
+- Regions Served: India, APAC, North America (US & Canada)

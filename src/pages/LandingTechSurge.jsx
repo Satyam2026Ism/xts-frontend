@@ -6,7 +6,8 @@ import { useState } from 'react'
 import toast from 'react-hot-toast'
 import axios from 'axios'
 import { Link } from 'react-router-dom'
-import { FaArrowRight, FaBolt } from 'react-icons/fa'
+import { FaArrowRight, FaBolt, FaCheckCircle, FaWhatsapp } from 'react-icons/fa'
+import SeoHead from '../components/SeoHead'
 import styles from './LandingTechSurge.module.css'
 
 const fadeUp = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } }
@@ -41,6 +42,7 @@ const stats = [
 
 export default function LandingTechSurge() {
   const [loading, setLoading] = useState(false)
+  const [submitted, setSubmitted] = useState(false)
   const { register, handleSubmit, reset, formState: { errors } } = useForm({ resolver: zodResolver(schema) })
 
   const onSubmit = async (data) => {
@@ -48,6 +50,7 @@ export default function LandingTechSurge() {
     try {
       await axios.post('/api/leads/tech-surge', data)
       toast.success('Thanks! Our tech hiring specialist will contact you within 24 hours.')
+      setSubmitted(true)
       reset()
     } catch {
       toast.error('Something went wrong. Please try again or email us directly.')
@@ -58,6 +61,11 @@ export default function LandingTechSurge() {
 
   return (
     <>
+      <SeoHead
+        title="Tech & AI Surge — 48-Hour Tech Shortlists"
+        description="Scale AI/ML, full-stack, cloud, QA automation, UX/UI, and data product teams fast with Xclusive Talent Solutions — 48-hour vetted tech shortlists."
+        path="/tech-surge"
+      />
       <section className={styles.hero}>
         <div className="container">
           <motion.div className={styles.heroInner} initial="hidden" animate="visible" variants={stagger}>
@@ -89,7 +97,25 @@ export default function LandingTechSurge() {
                 <h2>Find Your Tech Specialist</h2>
                 <p>Tell us what you need — shortlists delivered within 48 hours.</p>
               </div>
-              <form onSubmit={handleSubmit(onSubmit)} noValidate>
+              {submitted ? (
+                <div className="form-success-box">
+                  <span className="form-success-icon"><FaCheckCircle /></span>
+                  <h3>Tech Surge Brief Received</h3>
+                  <p>
+                    Our tech hiring specialist has your requirements and will reach out
+                    within 24 hours with a 48-hour shortlist plan.
+                  </p>
+                  <div className="form-success-actions">
+                    <button type="button" className="btn btn-primary" onClick={() => setSubmitted(false)}>
+                      Submit Another Request
+                    </button>
+                    <a href="https://wa.me/918105974986" target="_blank" rel="noreferrer" className="btn btn-outline">
+                      <FaWhatsapp /> Fast-Track on WhatsApp
+                    </a>
+                  </div>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit(onSubmit)} noValidate>
                 <div className={styles.formRow}>
                   <div className="form-group">
                     <label>Your Name *</label>
@@ -170,6 +196,7 @@ export default function LandingTechSurge() {
                 </button>
                 <p className={styles.formNote}>48-hour shortlist turnaround on core tech roles.</p>
               </form>
+              )}
             </motion.div>
           </motion.div>
         </div>

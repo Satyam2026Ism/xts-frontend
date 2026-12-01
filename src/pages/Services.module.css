@@ -127,6 +127,37 @@
 }
 .modelCtaLink:hover { color: var(--green-700); }
 
+/* Comparison Table */
+.compareWrap {
+  margin-top: 3.75rem;
+  background: var(--off-white);
+  border: 1px solid var(--border-gray);
+  border-radius: 20px;
+  padding: 2rem;
+}
+.compareHeader { margin-bottom: 1.35rem; }
+.compareHeader h3 { font-size: 1.3rem; font-weight: 800; color: var(--azure-800); margin-bottom: 0.25rem; }
+.compareHeader p  { font-size: 0.9rem; color: var(--muted-text); }
+
+.tableScroll { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border-gray); background: #ffffff; }
+.compareTable { width: 100%; border-collapse: collapse; min-width: 680px; text-align: left; }
+.compareTable th {
+  background: var(--azure-800);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.95rem 1.1rem;
+}
+.compareTable td {
+  padding: 0.95rem 1.1rem;
+  font-size: 0.88rem;
+  color: var(--body-text);
+  border-top: 1px solid var(--border-gray);
+}
+.compareTable tbody tr:hover { background: var(--green-50); }
+
 /* Industries */
 .industryGrid {
   display: grid;

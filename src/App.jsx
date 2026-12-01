@@ -4,6 +4,7 @@ import { Toaster } from 'react-hot-toast'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import FloatingWhatsApp from './components/FloatingWhatsApp'
+import ScrollProgress from './components/ScrollProgress'
 import Home from './pages/Home'
 import Services from './pages/Services'
 import Contact from './pages/Contact'
@@ -11,6 +12,7 @@ import JobOpenings from './pages/JobOpenings'
 import LandingEmployers from './pages/LandingEmployers'
 import LandingCandidates from './pages/LandingCandidates'
 import LandingTechSurge from './pages/LandingTechSurge'
+import NotFound from './pages/NotFound'
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -30,6 +32,8 @@ function ScrollToTop() {
 export default function App() {
   return (
     <BrowserRouter>
+      <a href="#main-content" className="skip-link">Skip to content</a>
+      <ScrollProgress />
       <ScrollToTop />
       <Toaster
         position="top-right"
@@ -44,7 +48,7 @@ export default function App() {
         }}
       />
       <Navbar />
-      <main>
+      <main id="main-content">
         <Routes>
           <Route path="/"           element={<Home />} />
           <Route path="/services"   element={<Services />} />
@@ -53,6 +57,7 @@ export default function App() {
           <Route path="/hire"       element={<LandingEmployers />} />
           <Route path="/candidates" element={<LandingCandidates />} />
           <Route path="/tech-surge" element={<LandingTechSurge />} />
+          <Route path="*"          element={<NotFound />} />
         </Routes>
       </main>
       <Footer />

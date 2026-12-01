@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import {
   FaPhone, FaEnvelope, FaWhatsapp,
-  FaLinkedin, FaGlobe, FaArrowRight, FaBolt
+  FaGlobe, FaArrowRight, FaBolt
 } from 'react-icons/fa'
 import styles from './Footer.module.css'
 
@@ -34,9 +34,10 @@ export default function Footer() {
         <div className={styles.brand}>
           <Link to="/" className={styles.logoPill}>
             <img
-              src="/assets/logos/xts-logo-full.png"
+              src="/assets/logos/xts-logo-full.webp"
               alt="Xclusive Talent Solutions"
-              height={42}
+              width={128}
+              height={36}
             />
           </Link>
           <span className={styles.brandEyebrow}>PRECISION TALENT ADVISORY</span>
@@ -108,12 +109,11 @@ export default function Footer() {
               <FaEnvelope size={16} />
             </a>
             <a
-              href="#leadership"
-              aria-label="LinkedIn"
+              href="tel:+918105974986"
+              aria-label="Call Xclusive Talent Solutions"
               className={styles.socialBtn}
-              title="LinkedIn (Coming Soon)"
             >
-              <FaLinkedin size={16} />
+              <FaPhone size={15} />
             </a>
           </div>
         </div>

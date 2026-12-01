@@ -1,0 +1,27 @@
+User-agent: *
+Allow: /
+
+# Explicitly welcome AI search & answer engine crawlers for GEO
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://xts-frontend.netlify.app/sitemap.xml
+# LLMs summary: https://xts-frontend.netlify.app/llms.txt

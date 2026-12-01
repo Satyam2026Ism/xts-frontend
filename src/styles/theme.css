@@ -247,12 +247,70 @@ a { color: inherit; text-decoration: none; }
 .form-group textarea { resize: vertical; min-height: 110px; }
 .form-error { color: #c0392b; font-size: 0.78rem; margin-top: 0.3rem; font-weight: 600; }
 
+.form-success-box {
+  padding: 2.25rem 1.75rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+.form-success-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--green-100);
+  color: var(--green-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+.form-success-box h3 {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  color: var(--azure-800);
+}
+.form-success-box p {
+  font-size: 0.92rem;
+  color: var(--muted-text);
+  max-width: 380px;
+}
+.form-success-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 0.4rem;
+}
+
 /* ── Grid helpers ─────────────────────────────────────────── */
 .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; }
 .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
 .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
 
 .text-muted { color: var(--muted-text); }
+
+/* ── Accessibility ────────────────────────────────────────── */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--green-500);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 2000;
+  padding: 0.65rem 1.1rem;
+  border-radius: 8px;
+  background: var(--green-700);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.skip-link:focus { left: 16px; }
 
 ::-webkit-scrollbar { width: 7px; }
 ::-webkit-scrollbar-track { background: var(--off-white); }

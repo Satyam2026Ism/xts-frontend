@@ -28,9 +28,10 @@ export default function Navbar() {
         {/* Brand Logo inside crisp white pill so original Azure + Green brand mark pops */}
         <Link to="/" className={styles.logo} onClick={() => setIsOpen(false)}>
           <img
-            src="/assets/logos/xts-logo-full.png"
+            src="/assets/logos/xts-logo-full.webp"
             alt="Xclusive Talent Solutions"
-            height={44}
+            width={142}
+            height={40}
           />
         </Link>
 
