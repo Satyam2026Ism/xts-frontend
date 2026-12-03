@@ -2,7 +2,9 @@
 import { Link } from 'react-router-dom'
 import {
   FaCheckCircle, FaArrowRight, FaGlobe,
-  FaBriefcase, FaUserTie, FaCode, FaBuilding
+  FaBriefcase, FaUserTie, FaCode, FaBuilding,
+  FaCompass, FaUsers, FaComments, FaChartLine,
+  FaBrain, FaLayerGroup, FaRocket, FaShieldAlt
 } from 'react-icons/fa'
 import SeoHead from '../components/SeoHead'
 import styles from './Services.module.css'
@@ -95,20 +97,111 @@ const roles = [
   'Digital Marketing Specialists', 'DevOps & SRE Engineers', 'Functional Vertical Experts',
 ]
 
+const trainingPillars = [
+  {
+    num: '01',
+    icon: <FaCompass />,
+    title: 'Leadership Transformation',
+    desc: 'Moving first-time managers and senior leaders from operational firefighting to strategic, high-trust leadership building decision clarity, coaching mindset, and ownership.',
+  },
+  {
+    num: '02',
+    icon: <FaUsers />,
+    title: 'High-Performance Culture & Team Chemistry',
+    desc: 'Turning diverse hires into cohesive, high-trust teams aligning values, psychological safety, accountability, and cross-functional collaboration.',
+  },
+  {
+    num: '03',
+    icon: <FaComments />,
+    title: 'Executive & Workplace Communication',
+    desc: 'High-impact communication for modern Indian workplaces covering stakeholder influence, difficult conversations, structured storytelling, and hybrid/cross-team clarity.',
+  },
+  {
+    num: '04',
+    icon: <FaChartLine />,
+    title: 'Performance Acceleration & Ownership',
+    desc: 'Closing the gap between potential and execution focusing on goal clarity, feedback rhythms, emotional resilience, and individual accountability.',
+  },
+]
+
+const newGenModules = [
+  {
+    tag: 'AI & DECISION MAKING',
+    icon: <FaBrain />,
+    title: 'AI-Era Leadership & Human-in-the-Loop Decision Making',
+    desc: 'Helping managers and teams use AI tools intelligently in daily workflows while sharpening the irreplaceable human skills: critical thinking, ethical judgment, empathy, and sense-making.',
+  },
+  {
+    tag: 'MULTI-GENERATIONAL TEAMS',
+    icon: <FaUsers />,
+    title: 'Bridging the Multi-Generational Workforce (Gen Z to Senior Leaders)',
+    desc: "Practical workshops designed for India's young workforce helping managers lead, motivate, and retain Gen Z talent while building mutual clarity around feedback, pace, and career growth.",
+  },
+  {
+    tag: 'NETWORKED INFLUENCE',
+    icon: <FaLayerGroup />,
+    title: 'Leading Without Authority & Networked Collaboration',
+    desc: "Equipping project leads, product owners, and specialists to influence across flat, matrixed, and fast-scaling teams where title alone doesn't drive alignment.",
+  },
+  {
+    tag: 'TEAM DIAGNOSTICS',
+    icon: <FaCompass />,
+    title: 'Behavioral & Psychometric Team Calibration Labs',
+    desc: "Interactive team workshops using behavioral insights to decode working styles, resolve friction early, and build stronger team chemistry connecting directly to XTS's recruitment DNA.",
+  },
+  {
+    tag: 'ROLE ACCELERATION',
+    icon: <FaRocket />,
+    title: 'First-90-Days Onboarding & Role Acceleration',
+    desc: 'Structured capability sprints for newly hired leaders and specialists so they ramp up faster, integrate into company culture smoothly, and deliver early wins.',
+  },
+  {
+    tag: 'RESILIENCE & FOCUS',
+    icon: <FaShieldAlt />,
+    title: 'Emotional Agility & Burnout-Proof Performance',
+    desc: 'Helping high-growth teams navigate ambiguity, high-pressure deadlines, and constant change without losing focus or morale.',
+  },
+]
+
+const trainingDeliveryPoints = [
+  {
+    title: 'Diagnostic-First, Not Off-the-Shelf',
+    desc: 'Every program starts with real team and behavioral insights rather than generic slide decks.',
+  },
+  {
+    title: 'Experiential Labs Over Lectures',
+    desc: 'Live simulations, real workplace scenarios, and peer coaching instead of passive classroom theory.',
+  },
+  {
+    title: 'Built for Reinforcement',
+    desc: 'Short, high-energy sprints paired with 30-to-60-day manager follow-through so behavior actually sticks on the job.',
+  },
+]
+
 export default function Services() {
   const serviceSchema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    serviceType: 'Executive Search, Recruitment & Employer of Record (EOR)',
+    serviceType: 'Executive Search, Recruitment, Talent Transformation & Employer of Record (EOR)',
     provider: { '@type': 'EmploymentAgency', name: 'Xclusive Talent Solutions LLP' },
     areaServed: ['India', 'APAC', 'North America'],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'XTS Recruitment & Workforce Models',
-      itemListElement: models.map(m => ({
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: m.title, description: m.desc },
-      })),
+      name: 'XTS Recruitment, Training & Workforce Models',
+      itemListElement: [
+        ...models.map(m => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name: m.title, description: m.desc },
+        })),
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Talent Transformation & Capability Building',
+            description: 'Practical, behavior-led learning interventions across India transforming leadership, team culture, communication, and everyday performance.',
+          },
+        },
+      ],
     },
   }
 
@@ -243,7 +336,102 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="section section--alt" id="industries">
+      <section className="section section--alt" id="talent-transformation">
+        <div className="container">
+          <motion.div
+            className="section-heading"
+            initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}
+          >
+            <span className="eyebrow">Talent Transformation &amp; Capability Building</span>
+            <h2>Beyond Hiring: Building Teams That <em>Thrive &amp; Perform</em></h2>
+            <p>
+              Great hires are only the beginning. At Xclusive Talent Solutions, we deliver practical,
+              behavior-led learning interventions across India transforming leadership, team culture,
+              communication, and everyday performance.
+            </p>
+          </motion.div>
+
+          {/* 4 Core Training Pillars */}
+          <motion.div
+            className={styles.subBlockHeader}
+            initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}
+          >
+            <h3>Our 4 Core Training Pillars</h3>
+          </motion.div>
+          <motion.div
+            className={styles.pillarsGrid}
+            initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}
+          >
+            {trainingPillars.map((pillar) => (
+              <motion.div key={pillar.num} className={styles.pillarCard} variants={fadeUp}>
+                <div className={styles.pillarTop}>
+                  <span className={styles.pillarIcon}>{pillar.icon}</span>
+                  <span className={styles.pillarCode}>{pillar.num}</span>
+                </div>
+                <h4>{pillar.num} | {pillar.title}</h4>
+                <p>{pillar.desc}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+
+          {/* New-Gen Training Modules */}
+          <motion.div
+            className={styles.modulesBlockHead}
+            initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}
+          >
+            <h3>New-Gen Training Modules</h3>
+            <p>
+              Corporate L&amp;D in India has shifted away from generic full-day lectures toward
+              AI-era human skills, multi-generational workforce alignment, and practical simulations
+              built for modern teams.
+            </p>
+          </motion.div>
+          <motion.div
+            className={styles.modulesGrid}
+            initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}
+          >
+            {newGenModules.map((mod, idx) => (
+              <motion.div key={idx} className={styles.moduleCard} variants={fadeUp}>
+                <div className={styles.moduleHead}>
+                  <span className={styles.moduleIcon}>{mod.icon}</span>
+                  <span className={styles.moduleTag}>{mod.tag}</span>
+                </div>
+                <h4>{mod.title}</h4>
+                <p>{mod.desc}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+
+          {/* How We Deliver Strip */}
+          <motion.div
+            className={styles.deliveryStrip}
+            initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}
+          >
+            <div className={styles.deliveryHeader}>
+              <div>
+                <span className="eyebrow eyebrow--light">How We Deliver</span>
+                <h3>How XTS Delivers Training Differently</h3>
+              </div>
+              <Link to="/contact" className="btn btn-primary">
+                Design a Capability Program <FaArrowRight size={13} />
+              </Link>
+            </div>
+            <div className={styles.deliveryGrid}>
+              {trainingDeliveryPoints.map((pt, idx) => (
+                <div key={idx} className={styles.deliveryItem}>
+                  <FaCheckCircle className={styles.deliveryCheck} />
+                  <div>
+                    <strong>{pt.title}</strong>
+                    <p>{pt.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="section" id="industries">
         <div className="container">
           <motion.div className="section-heading" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
             <span className="eyebrow">Vertical Expertise</span>
@@ -261,7 +449,7 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section--alt">
         <div className="container">
           <motion.div className="section-heading" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
             <span className="eyebrow">Functional &amp; Tech Breadth</span>

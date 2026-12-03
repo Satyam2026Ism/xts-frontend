@@ -158,6 +158,202 @@
 }
 .compareTable tbody tr:hover { background: var(--green-50); }
 
+/* Talent Transformation & Capability Building */
+.subBlockHeader {
+  margin-bottom: 1.4rem;
+}
+.subBlockHeader h3,
+.modulesBlockHead h3 {
+  font-size: 1.38rem;
+  font-weight: 800;
+  color: var(--azure-800);
+}
+
+.pillarsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 3.5rem;
+}
+.pillarCard {
+  background: #ffffff;
+  border: 1px solid var(--border-gray);
+  border-radius: 18px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+.pillarCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--green-500);
+}
+.pillarTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}
+.pillarIcon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: var(--azure-50);
+  color: var(--azure-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+.pillarCode {
+  padding: 0.22rem 0.7rem;
+  border-radius: 100px;
+  background: var(--green-100);
+  color: var(--green-900);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.pillarCard h4 {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--azure-800);
+  line-height: 1.3;
+}
+.pillarCard p {
+  font-size: 0.91rem;
+  color: var(--muted-text);
+  line-height: 1.65;
+}
+
+.modulesBlockHead {
+  max-width: 760px;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.modulesBlockHead p {
+  font-size: 0.96rem;
+  color: var(--muted-text);
+  line-height: 1.65;
+}
+
+.modulesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.35rem;
+  margin-bottom: 3rem;
+}
+.moduleCard {
+  background: #ffffff;
+  border: 1px solid var(--border-gray);
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+.moduleCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--azure-300);
+}
+.moduleHead {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.15rem;
+}
+.moduleIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--green-50);
+  color: var(--green-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.92rem;
+  flex-shrink: 0;
+}
+.moduleTag {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--azure-700);
+}
+.moduleCard h4 {
+  font-size: 0.99rem;
+  font-weight: 800;
+  color: var(--azure-800);
+  line-height: 1.32;
+}
+.moduleCard p {
+  font-size: 0.87rem;
+  color: var(--muted-text);
+  line-height: 1.6;
+}
+
+.deliveryStrip {
+  background: linear-gradient(135deg, #001c20 0%, var(--azure-800) 60%, #024249 100%);
+  border-radius: 22px;
+  padding: 2.25rem;
+  color: #ffffff;
+  box-shadow: var(--shadow-md);
+}
+.deliveryHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.65rem;
+}
+.deliveryHeader h3 {
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+}
+.deliveryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+.deliveryItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 1.25rem;
+}
+.deliveryCheck {
+  color: var(--green-300);
+  margin-top: 3px;
+  flex-shrink: 0;
+  font-size: 1rem;
+}
+.deliveryItem strong {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 0.3rem;
+}
+.deliveryItem p {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.8);
+}
+
 /* Industries */
 .industryGrid {
   display: grid;
@@ -237,9 +433,20 @@
 .globalStat strong { font-family: var(--font-serif); font-size: 2.1rem; color: #ffffff; }
 .globalStat span   { font-size: 0.82rem; color: var(--azure-300); }
 
+@media (max-width: 1024px) {
+  .modulesGrid { grid-template-columns: repeat(2, 1fr); }
+  .deliveryGrid { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 900px) {
   .modelItem { grid-template-columns: 1fr; gap: 1.75rem; padding: 1.25rem; }
   .modelPhotoWrap { height: 230px; }
   .reverse { direction: ltr; }
+  .pillarsGrid { grid-template-columns: 1fr; }
   .globalInner { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+
+@media (max-width: 640px) {
+  .modulesGrid { grid-template-columns: 1fr; }
+  .deliveryStrip { padding: 1.5rem; }
 }
