@@ -3,7 +3,15 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  line-height: 1;
+  line-height: 1.05;
+}
+
+.emblemPill {
+  background: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
 }
 
 .emblem {
@@ -12,27 +20,50 @@
   display: block;
 }
 
+.nav .emblemPill {
+  padding: 4px 12px;
+  border-radius: 8px;
+}
+
 .nav .emblem {
   height: 28px;
 }
 
+.footer .emblemPill {
+  padding: 7px 18px;
+  border-radius: 10px;
+}
+
 .footer .emblem {
-  height: 36px;
+  height: 40px;
 }
 
 .wordmark {
   font-family: var(--font-brand);
   font-weight: 700;
-  color: var(--azure-700);
+  color: #ffffff;
   letter-spacing: 0.015em;
   white-space: nowrap;
-  margin-top: 2px;
 }
 
 .nav .wordmark {
-  font-size: 0.72rem;
+  font-size: 0.94rem;
+  margin-top: 5px;
 }
 
 .footer .wordmark {
-  font-size: 0.85rem;
+  font-size: 1.22rem;
+  margin-top: 8px;
+}
+
+@media (max-width: 480px) {
+  .nav .emblem {
+    height: 24px;
+  }
+  .nav .wordmark {
+    font-size: 0.84rem;
+  }
+  .footer .wordmark {
+    font-size: 1.08rem;
+  }
 }

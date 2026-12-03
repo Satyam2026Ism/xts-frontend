@@ -48,11 +48,10 @@ a.stripItem:hover { opacity: 0.85; text-decoration: underline; }
 
 .logoPill {
   display: inline-flex;
-  background: #ffffff;
-  padding: 8px 16px;
-  border-radius: 10px;
-  margin-bottom: 1rem;
+  margin-bottom: 1.15rem;
+  transition: transform 0.25s ease;
 }
+.logoPill:hover { transform: translateY(-1px); }
 
 .brandEyebrow {
   display: block;
