@@ -18,10 +18,10 @@ const fadeUp = {
 const stagger = { visible: { transition: { staggerChildren: 0.1 } } }
 
 const heroPillars = [
-  { tag: 'PRECISION',  label: 'Talent Curation' },
-  { tag: 'SPEED',      label: '48hr Shortlists' },
-  { tag: 'LEADERSHIP', label: 'Retained Search' },
-  { tag: 'GLOBAL',     label: 'Payroll & EOR' },
+  { tag: 'XCLUSIVE SEARCH',   label: 'Vetted, Screened Talent' },
+  { tag: '48-HR TURNAROUND',  label: 'Best-Fit Resumes' },
+  { tag: 'LEADERSHIP SEARCH', label: 'Discreet Retainers' },
+  { tag: 'INDIA WORKFORCE',   label: 'Contract, FTE & EOR' },
 ]
 
 const engagementModels = [
@@ -254,11 +254,6 @@ export default function Home() {
                 with high-signal leaders and specialists&mdash;curated from the communities and
                 ecosystems where real talent thrives.
               </p>
-            </motion.div>
-
-            <motion.div variants={fadeUp} className={styles.heroBadge}>
-              <span className={styles.liveDot} />
-              Bridging India, APAC &amp; North America with 20+ years leadership pedigree
             </motion.div>
 
             {/* 4-column glassmorphic mini-pillar strip */}
