@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import axios from 'axios'
 import {
-  FaArrowRight, FaStar, FaTrophy, FaGlobe, FaCheckCircle,
+  FaArrowRight, FaStar, FaTrophy, FaCheckCircle,
   FaWhatsapp, FaEnvelope, FaPhone, FaBolt,
   FaMapMarkerAlt, FaClock, FaBriefcase, FaMedal, FaUsers, FaQuoteLeft
 } from 'react-icons/fa'
@@ -511,15 +511,15 @@ export default function Home() {
               <div className={styles.metricsStrip}>
                 <div className={styles.metricTile}>
                   <strong>20+ Yrs</strong>
-                  <span>APAC &amp; India TA Pedigree</span>
+                  <span>Talent Leadership Pedigree</span>
                 </div>
                 <div className={styles.metricTile}>
-                  <strong>10+</strong>
-                  <span>Cross-Border Markets</span>
+                  <strong>8+</strong>
+                  <span>Tech &amp; Functional Verticals</span>
                 </div>
                 <div className={styles.metricTile}>
                   <strong>48hr</strong>
-                  <span>Tech Shortlist Velocity</span>
+                  <span>Curated Resume Turnaround</span>
                 </div>
               </div>
             </motion.div>
@@ -533,30 +533,30 @@ export default function Home() {
             >
               <motion.span variants={fadeUp} className="eyebrow">Why Xclusive Talent Solutions</motion.span>
               <motion.h2 variants={fadeUp}>
-                On-Demand Talent.{' '}
-                <span className="serif-accent">Exceptional Delivery.</span>
+                Beyond Resume Filtering:{' '}
+                <span className="serif-accent">Precision Talent Casting</span>
               </motion.h2>
               <motion.p variants={fadeUp} className={styles.advantageLead}>
-                We combine deep regional market intelligence with rigorous behavioral and
-                competency assessments so every hire makes an immediate, measurable difference.
+                Moving beyond job boards and resume checklists, we combine AI-accelerated screening,
+                team-chemistry casting, and seasoned human vetting to place leaders and specialists who truly excel.
               </motion.p>
               <motion.div variants={fadeUp} className={styles.advantageList}>
                 {[
                   {
-                    title: 'Precision Talent Curation',
-                    desc: 'Deep market intelligence matching vetted specialists to your culture and leadership bar.',
+                    title: '01 | Ecosystem Hunting Beyond Job Boards',
+                    desc: "We tap niche communities, open-source/product circles, meetups, and trusted referral networks online and offline to reach top Indian practitioners who aren't browsing job sites.",
                   },
                   {
-                    title: 'Accelerated Time-to-Hire',
-                    desc: 'Rigorous technical and competency screening delivers interview-ready shortlists fast.',
+                    title: '02 | AI-Accelerated Speed & Signal',
+                    desc: 'Our AI-backed sourcing and screening tools cut through resume noise to deliver sharp, high-probability shortlists within 48 hours.',
                   },
                   {
-                    title: 'Cross-Border Execution & EOR',
-                    desc: 'Seamless hiring across India, APAC, US, and Canada with full statutory compliance.',
+                    title: '03 | Precision Casting for Team Chemistry',
+                    desc: 'We go beyond job-description checklists with behavioral assessments to match how a candidate thinks, collaborates, and elevates your existing team dynamic.',
                   },
                   {
-                    title: 'End-to-End Ownership',
-                    desc: 'From executive briefing to onboarding and payroll care under one accountable partner.',
+                    title: '04 | Veteran Judgment on Drive & Intent',
+                    desc: 'Backed by 20+ years of leadership experience, we look past rehearsed answers and titles to vet genuine ambition, ownership, and intent to excel.',
                   },
                 ].map((pt, idx) => (
                   <div key={idx} className={styles.advantageItem}>
@@ -608,30 +608,49 @@ export default function Home() {
           >
             <span className="eyebrow eyebrow--light">Recognition &amp; Global Leadership</span>
             <h2>
-              Award-Winning <em>Executive Pedigree</em>
+              Award-Winning <em>Talent Pedigree</em>
             </h2>
             <p>
-              Anchored by cross-continental leadership spanning APAC, India, the US, and Canada.
+              Anchored by 20+ years of India talent leadership, backed by deep enterprise and consulting experience.
             </p>
           </motion.div>
 
           <div className={styles.leadershipGrid}>
-            {/* Founder Card with Optimized Portrait & Corner Medal Badge */}
+            {/* Partner 1: Ramani A */}
             <motion.div
               className={styles.leaderDarkCard}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <div className={styles.leaderPortraitCol}>
-                <div className={styles.portraitWrap}>
-                  <img src="/assets/images/founder-ramani.webp" alt="Ramani Amar, APAC & India Talent Leader" loading="lazy" />
-                  <span className={styles.cornerBadge} title="Award-Winning HR Leader">
-                    <FaTrophy size={16} />
-                  </span>
-                </div>
+              <div className={styles.partnerTop}>
+                <span className={styles.partnerIcon}><FaTrophy size={20} /></span>
+                <span className={styles.cornerBadgeAlt}><FaMedal size={15} /></span>
               </div>
-              <div className={styles.leaderInfoCol}>
+              <span className={styles.partnerEyebrow}>TALENT &amp; COMPETENCY LEADERSHIP</span>
+              <h3>Ramani A</h3>
+              <p className={styles.leaderSub}>New-Gen Recruitment &amp; Talent Specialist · 20+ Years Experience</p>
+              <p className={styles.leaderBio}>
+                Combining two-plus decades of India and APAC talent leadership with new-gen AI sourcing
+                and screening, Ramani pairs data-smart speed with deep behavioral competency insight. She is
+                passionate about getting the right people into the right seats shaping cohesive teams that
+                elevate culture, execution, and business impact.
+              </p>
+              <div className={styles.leaderBottom}>
+                <div className={styles.leaderHighlightGrid}>
+                  <div className={styles.leaderHighlightPill}>
+                    <strong>20+ Yrs</strong>
+                    <span>Seasoned Talent &amp; HR Pedigree</span>
+                  </div>
+                  <div className={styles.leaderHighlightPill}>
+                    <strong>AI &amp; Competency</strong>
+                    <span>Precision Screening &amp; Fit</span>
+                  </div>
+                  <div className={styles.leaderHighlightPill}>
+                    <strong>Effective Teams</strong>
+                    <span>Leadership to Niche Tech</span>
+                  </div>
+                </div>
                 <div className={styles.awardPills}>
                   <span className={styles.awardPill}>
                     <FaTrophy size={11} /> Most Iconic HR Leader (World HRD Congress 2024)
@@ -640,47 +659,48 @@ export default function Home() {
                     <FaMedal size={11} /> HR Director of the Year (2021)
                   </span>
                 </div>
-                <h3>Ramani Amar</h3>
-                <p className={styles.leaderSub}>APAC &amp; India Leadership · Ex-Star Alliance · WPP · McCann</p>
-                <p className={styles.leaderBio}>
-                  With <strong>20+ years of APAC &amp; India talent leadership</strong> at global
-                  powerhouses, Ramani has partnered directly with CEOs across 10+ markets to
-                  build transformational C-Suite, tech, digital, and creative teams using precision
-                  competency and behavioral casting.
-                </p>
-                <div className={styles.leaderMiniStats}>
-                  <div><strong>20+ Yrs</strong><span>APAC &amp; India TA</span></div>
-                  <div><strong>10+</strong><span>Global Markets</span></div>
-                  <div><strong>C-Suite</strong><span>To Niche Tech</span></div>
-                </div>
               </div>
             </motion.div>
 
-            {/* North America Managing Partner Card */}
+            {/* Partner 2: Kunal K */}
             <motion.div
-              className={styles.partnerDarkCard}
+              className={styles.leaderDarkCard}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.12 }}
             >
               <div className={styles.partnerTop}>
-                <span className={styles.partnerIcon}><FaGlobe size={22} /></span>
+                <span className={styles.partnerIcon}><FaBriefcase size={20} /></span>
                 <span className={styles.cornerBadgeAlt}><FaUsers size={15} /></span>
               </div>
-              <span className={styles.partnerEyebrow}>NORTH AMERICA DESK</span>
-              <h3>Canadian Managing Partner</h3>
-              <p className={styles.partnerSub}>US &amp; Canadian Commercial Footprint · Ex-Deloitte</p>
-              <p className={styles.partnerBio}>
-                Bringing a distinguished background spanning global consulting (<strong>Deloitte</strong>),
-                enterprise telecommunications, and digital learning ecosystems, our Canadian Managing
-                Partner connects US and Canadian enterprises with high-performing global teams.
+              <span className={styles.partnerEyebrow}>BUSINESS &amp; GROWTH LEADERSHIP</span>
+              <h3>Kunal K</h3>
+              <p className={styles.leaderSub}>Business &amp; Growth Leader · Consulting, Telecom &amp; Digital Learning</p>
+              <p className={styles.leaderBio}>
+                Driving commercial momentum, strategic partnerships, and operational excellence at Xclusive
+                Talent Solutions, Kunal brings a distinguished background spanning Big 4 consulting,
+                enterprise telecommunications, and digital learning ecosystems. With sharp business acumen
+                and an extensive executive network, he shapes growth strategy, scales client relationships,
+                and ensures disciplined execution pairing seamlessly with XTS&apos;s deep talent and assessment
+                expertise to turn hiring into a true business advantage.
               </p>
-              <ul className={styles.partnerTags}>
-                <li>US &amp; Canada Executive Network</li>
-                <li>Cross-Border EOR &amp; Advisory</li>
-                <li>Enterprise &amp; Scale-Up Delivery</li>
-              </ul>
+              <div className={styles.leaderBottom}>
+                <div className={styles.leaderHighlightGrid}>
+                  <div className={styles.leaderHighlightPill}>
+                    <strong>Business &amp; Growth</strong>
+                    <span>Commercial Strategy &amp; Client Scale</span>
+                  </div>
+                  <div className={styles.leaderHighlightPill}>
+                    <strong>Deloitte &amp; Telecom</strong>
+                    <span>Consulting Rigor &amp; Enterprise Acumen</span>
+                  </div>
+                  <div className={styles.leaderHighlightPill}>
+                    <strong>Operational Excellence</strong>
+                    <span>Execution, Partnerships &amp; Network</span>
+                  </div>
+                </div>
+              </div>
             </motion.div>
           </div>
         </div>

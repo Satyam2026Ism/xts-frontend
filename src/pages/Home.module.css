@@ -665,7 +665,7 @@
 
 .leadershipGrid {
   display: grid;
-  grid-template-columns: 1.35fr 0.85fr;
+  grid-template-columns: repeat(2, 1fr);
   gap: 2rem;
   align-items: stretch;
 }
@@ -674,54 +674,84 @@
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 20px;
-  padding: 2rem;
-  display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 2rem;
-  align-items: center;
+  padding: 2.1rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
-.portraitWrap {
-  position: relative;
-  border-radius: 16px;
-  overflow: visible;
-}
-.portraitWrap img {
-  width: 100%;
-  height: 270px;
-  object-fit: cover;
-  object-position: top;
-  border-radius: 16px;
-  border: 2px solid rgba(255, 255, 255, 0.2);
-}
-
-.cornerBadge, .cornerBadgeAlt {
-  position: absolute;
-  top: -12px;
-  right: -12px;
+.cornerBadgeAlt {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--green-700);
-  color: #ffffff;
+  background: rgba(158, 180, 118, 0.22);
+  color: var(--green-300);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-  border: 3px solid var(--azure-900);
+  flex-shrink: 0;
 }
-.cornerBadgeAlt {
-  position: static;
-  border: none;
-  background: rgba(158, 180, 118, 0.22);
+
+.leaderDarkCard h3 {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  color: #ffffff;
+  margin-bottom: 0.28rem;
+}
+.leaderSub {
+  font-size: 0.85rem;
+  font-weight: 700;
   color: var(--green-300);
+  margin-bottom: 0.95rem;
+}
+.leaderBio {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--azure-100);
+  margin-bottom: 1.35rem;
+  flex: 1;
+}
+
+.leaderBottom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.leaderHighlightGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+}
+
+.leaderHighlightPill {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 0.72rem 0.78rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+.leaderHighlightPill strong {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.25;
+}
+.leaderHighlightPill span {
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: var(--azure-300);
 }
 
 .awardPills {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
-  margin-bottom: 0.85rem;
 }
 .awardPill {
   display: inline-flex;
@@ -736,47 +766,11 @@
   font-weight: 700;
 }
 
-.leaderInfoCol h3 {
-  font-family: var(--font-serif);
-  font-size: 1.7rem;
-  color: #ffffff;
-  margin-bottom: 0.2rem;
-}
-.leaderSub {
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: var(--green-300);
-  margin-bottom: 0.85rem;
-}
-.leaderBio {
-  font-size: 0.9rem;
-  line-height: 1.65;
-  color: var(--azure-100);
-  margin-bottom: 1.25rem;
-}
-
-.leaderMiniStats {
-  display: flex;
-  gap: 1.75rem;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-}
-.leaderMiniStats strong { display: block; font-size: 1.1rem; color: #ffffff; }
-.leaderMiniStats span   { font-size: 0.74rem; color: var(--azure-300); }
-
-.partnerDarkCard {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 20px;
-  padding: 2rem;
-  display: flex;
-  flex-direction: column;
-}
 .partnerTop {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.15rem;
 }
 .partnerIcon {
   width: 48px;
@@ -794,39 +788,6 @@
   letter-spacing: 0.12em;
   color: var(--green-300);
   margin-bottom: 0.35rem;
-}
-.partnerDarkCard h3 {
-  font-family: var(--font-serif);
-  font-size: 1.45rem;
-  color: #ffffff;
-  margin-bottom: 0.25rem;
-}
-.partnerSub {
-  font-size: 0.82rem;
-  color: var(--azure-300);
-  font-weight: 600;
-  margin-bottom: 0.9rem;
-}
-.partnerBio {
-  font-size: 0.88rem;
-  line-height: 1.65;
-  color: var(--azure-100);
-  margin-bottom: 1.25rem;
-  flex: 1;
-}
-.partnerTags {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-.partnerTags li {
-  padding: 0.3rem 0.72rem;
-  border-radius: 100px;
-  background: rgba(255, 255, 255, 0.08);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #ffffff;
 }
 
 /* ── 6. ACTIVE JOBS PREVIEW & SHOWCASE ────────────────────────── */
@@ -1194,8 +1155,7 @@
   .heroPhoto { height: 290px; }
   .modelsGrid, .photoGrid, .advantageList { grid-template-columns: 1fr; }
   .modelHeader h3 { min-height: auto; }
-  .leaderDarkCard { grid-template-columns: 1fr; }
-  .portraitWrap img { height: 260px; }
+  .leaderHighlightGrid { grid-template-columns: 1fr; }
   .flowStepper { border-radius: 14px; justify-content: flex-start; }
   .flowChevron { display: none; }
 }
