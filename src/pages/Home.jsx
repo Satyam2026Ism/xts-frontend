@@ -148,10 +148,10 @@ const talentVerticals = [
   },
   {
     num: '06',
-    badge: 'CROSS-BORDER',
+    badge: 'PAN-INDIA REMOTE',
     title: 'Distributed Remote & EOR Teams',
-    desc: 'Compliant borderless teams operating smoothly across India, APAC, US, and Canadian timezones under XTS care.',
-    image: '/assets/images/service-eor.jpg',
+    desc: 'Compliant remote teams hired across Indian cities with seamless onboarding, statutory compliance, and payroll managed under XTS care.',
+    image: '/assets/images/domain-remote-india.jpg',
   },
 ]
 
