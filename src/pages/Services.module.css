@@ -109,7 +109,7 @@
 .tagAzure { background: var(--azure-50);  color: var(--azure-700); }
 
 .modelBody h3 { font-size: 1.4rem; font-weight: 800; color: var(--azure-800); }
-.modelHeadline { font-family: var(--font-serif); font-style: italic; color: var(--green-700); font-size: 1.02rem; }
+.modelHeadline { font-family: var(--font-serif); font-style: normal; font-weight: 700; color: var(--green-700); font-size: 1rem; }
 .modelBody p { color: var(--body-text); line-height: 1.65; font-size: 0.94rem; }
 
 .bulletList { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; margin: 0.25rem 0; }

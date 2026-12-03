@@ -49,13 +49,9 @@ a.stripItem:hover { opacity: 0.85; text-decoration: underline; }
 .logoPill {
   display: inline-flex;
   background: #ffffff;
-  padding: 5px 12px;
-  border-radius: 9px;
+  padding: 8px 16px;
+  border-radius: 10px;
   margin-bottom: 1rem;
-}
-.logoPill img {
-  height: 36px;
-  width: auto;
 }
 
 .brandEyebrow {

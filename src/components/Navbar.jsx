@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { FaBars, FaTimes, FaArrowRight, FaBolt } from 'react-icons/fa'
+import BrandLogo from './BrandLogo'
 import styles from './Navbar.module.css'
 
 const navLinks = [
@@ -25,14 +26,9 @@ export default function Navbar() {
   return (
     <header className={`${styles.navbar} ${scrolled ? styles.scrolled : ''}`}>
       <div className={`container ${styles.inner}`}>
-        {/* Brand Logo inside crisp white pill so original Azure + Green brand mark pops */}
-        <Link to="/" className={styles.logo} onClick={() => setIsOpen(false)}>
-          <img
-            src="/assets/logos/xts-logo-full.webp"
-            alt="Xclusive Talent Solutions"
-            width={142}
-            height={40}
-          />
+        {/* Brand Logo: Icon-only XTS mark + Montserrat company name below */}
+        <Link to="/" className={styles.logo} onClick={() => setIsOpen(false)} aria-label="Xclusive Talent Solutions Home">
+          <BrandLogo size="nav" />
         </Link>
 
         {/* Desktop Nav */}

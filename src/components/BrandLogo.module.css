@@ -1,0 +1,38 @@
+.brand {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.emblem {
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.nav .emblem {
+  height: 28px;
+}
+
+.footer .emblem {
+  height: 36px;
+}
+
+.wordmark {
+  font-family: var(--font-brand);
+  font-weight: 700;
+  color: var(--azure-700);
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+
+.nav .wordmark {
+  font-size: 0.72rem;
+}
+
+.footer .wordmark {
+  font-size: 0.85rem;
+}

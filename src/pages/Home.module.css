@@ -48,15 +48,25 @@
   display: inline-block;
   color: var(--green-500);
   font-family: var(--font-serif);
-  font-style: italic;
+  font-style: normal;
   font-weight: 700;
 }
 
+.heroSubGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  max-width: 560px;
+}
+
 .heroSub {
-  font-size: 1.06rem;
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.8);
-  max-width: 540px;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.84);
+}
+.heroSub strong {
+  color: #ffffff;
+  font-weight: 700;
 }
 
 .heroBadge {

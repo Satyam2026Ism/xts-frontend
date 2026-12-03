@@ -3,6 +3,7 @@ import {
   FaPhone, FaEnvelope, FaWhatsapp,
   FaGlobe, FaArrowRight, FaBolt
 } from 'react-icons/fa'
+import BrandLogo from './BrandLogo'
 import styles from './Footer.module.css'
 
 export default function Footer() {
@@ -32,13 +33,8 @@ export default function Footer() {
       <div className={`container ${styles.grid}`}>
         {/* Brand column */}
         <div className={styles.brand}>
-          <Link to="/" className={styles.logoPill}>
-            <img
-              src="/assets/logos/xts-logo-full.webp"
-              alt="Xclusive Talent Solutions"
-              width={128}
-              height={36}
-            />
+          <Link to="/" className={styles.logoPill} aria-label="Xclusive Talent Solutions Home">
+            <BrandLogo size="footer" />
           </Link>
           <span className={styles.brandEyebrow}>PRECISION TALENT ADVISORY</span>
           <p className={styles.tagline}>

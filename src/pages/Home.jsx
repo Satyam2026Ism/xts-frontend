@@ -244,10 +244,17 @@ export default function Home() {
               <span className={styles.heroAccent}>Perfect Talent Match.</span>
             </motion.h1>
 
-            <motion.p variants={fadeUp} className={styles.heroSub}>
-              At Xclusive Talent Solutions, we bridge ambitious, high-growth organizations
-              with exceptional leaders and specialists across India, APAC, and North America.
-            </motion.p>
+            <motion.div variants={fadeUp} className={styles.heroSubGroup}>
+              <p className={styles.heroSub}>
+                <strong>Beyond job boards and keywords checklists:</strong> AI-accelerated sourcing,
+                behavioral insight for team chemistry, and veteran judgment on who truly intends to excel.
+              </p>
+              <p className={styles.heroSub}>
+                At <strong>Xclusive Talent Solutions</strong>, we pair scaling businesses across India
+                with high-signal leaders and specialists&mdash;curated from the communities and
+                ecosystems where real talent thrives.
+              </p>
+            </motion.div>
 
             <motion.div variants={fadeUp} className={styles.heroBadge}>
               <span className={styles.liveDot} />
