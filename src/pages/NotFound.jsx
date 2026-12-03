@@ -15,7 +15,7 @@ export default function NotFound() {
         <div className="container">
           <div className={styles.card}>
             <span className={styles.icon}><FaCompass size={28} /></span>
-            <span className="eyebrow">404 — Page Not Found</span>
+            <span className="eyebrow">404 Error</span>
             <h1>We couldn&rsquo;t find that page</h1>
             <p>
               The link may have moved or been mistyped. Jump back to our main portal

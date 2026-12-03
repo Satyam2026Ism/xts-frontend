@@ -62,8 +62,8 @@ export default function LandingTechSurge() {
   return (
     <>
       <SeoHead
-        title="Tech & AI Surge — 48-Hour Tech Shortlists"
-        description="Scale AI/ML, full-stack, cloud, QA automation, UX/UI, and data product teams fast with Xclusive Talent Solutions — 48-hour vetted tech shortlists."
+        title="Tech & AI Surge: 48-Hour Tech Shortlists"
+        description="Scale AI/ML, full-stack, cloud, QA automation, UX/UI, and data product teams fast with Xclusive Talent Solutions with 48-hour vetted tech shortlists."
         path="/tech-surge"
       />
       <section className={styles.hero}>
@@ -76,7 +76,7 @@ export default function LandingTechSurge() {
               </h1>
               <p>
                 Built for hiring leaders who need AI/ML engineers, full-stack developers, QA automation,
-                UX/UI designers, or data and product specialists — on contract or direct hire.
+                UX/UI designers, or data and product specialists on contract or direct hire.
               </p>
               <div className={styles.statsRow}>
                 {stats.map((s, i) => (
@@ -95,7 +95,7 @@ export default function LandingTechSurge() {
               <div className={styles.formHeader}>
                 <span className={styles.formBadge}>Fast-Track Tech Hiring</span>
                 <h2>Find Your Tech Specialist</h2>
-                <p>Tell us what you need — shortlists delivered within 48 hours.</p>
+                <p>Tell us what you need; shortlists delivered within 48 hours.</p>
               </div>
               {submitted ? (
                 <div className="form-success-box">
@@ -207,7 +207,7 @@ export default function LandingTechSurge() {
           <motion.div className="section-heading" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
             <span className="eyebrow">Specialized Tech Verticals</span>
             <h2>Tech Talent We <em>Place Fast</em></h2>
-            <p>From Generative AI engineers to UX product designers — pre-vetted and ready to deploy.</p>
+            <p>From Generative AI engineers to UX product designers, pre-vetted and ready to deploy.</p>
           </motion.div>
           <motion.div className={styles.techPhotoGrid} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
             {techRoles.map(r => (

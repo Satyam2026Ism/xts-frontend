@@ -30,7 +30,7 @@ const highlightCards = [
 ]
 
 const benefits = [
-  { icon: <FaGlobe />,       title: 'Global Opportunities', desc: 'Access roles across India, APAC, and North America — remote, hybrid, and on-site.' },
+  { icon: <FaGlobe />,       title: 'Global Opportunities', desc: 'Access roles across India, APAC, and North America across remote, hybrid, and on-site setups.' },
   { icon: <FaBriefcase />,   title: 'Leadership Mandates',  desc: 'Discreet access to senior and executive roles not advertised publicly.' },
   { icon: <FaCheckCircle />, title: 'Precision Matching',   desc: 'Behavioral and competency assessment for the right long-term role fit.' },
   { icon: <FaUserTie />,     title: 'Direct Exposure',      desc: 'Pre-vetted profiles are presented directly to CEOs and hiring leaders fast.' },
@@ -43,7 +43,7 @@ export default function LandingCandidates() {
   return (
     <>
       <SeoHead
-        title="For Candidates — Join the XTS Talent Network"
+        title="For Candidates: Join the XTS Talent Network"
         description="Connect with high-growth leaders and global teams across APAC, India, and North America for discreet leadership, tech, AI, product, and remote roles."
         path="/candidates"
       />
@@ -142,7 +142,7 @@ export default function LandingCandidates() {
             <h2>Why Join the <em>XTS Talent Network</em></h2>
             <p>
               At Xclusive Talent Solutions, we connect ambitious specialists and executives with
-              high-growth organizations across India, APAC, and North America — giving you direct
+              high-growth organizations across India, APAC, and North America, giving you direct
               visibility to opportunities that match your ambition.
             </p>
           </motion.div>

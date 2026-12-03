@@ -68,7 +68,7 @@ export default function Contact() {
             <motion.h1 variants={fadeUp}>Let&rsquo;s Start a <em>Conversation</em></motion.h1>
             <motion.p variants={fadeUp}>
               Whether you need to hire leadership &amp; tech talent, explore roles across borders,
-              or discuss a global EOR workforce — our advisors respond within 24 business hours.
+              or discuss a global EOR workforce, our advisors respond within 24 business hours.
             </motion.p>
           </motion.div>
         </div>

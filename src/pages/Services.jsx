@@ -18,10 +18,10 @@ const models = [
     num: '01',
     tag: 'Zero Risk',
     title: 'Direct Contingency Search',
-    headline: 'Rapid access to market-ready specialists — fees only on successful hire.',
-    desc: 'Our contingency model gives you immediate access to pre-vetted, market-ready specialists with fees payable only upon a successful hire. No retainer, no risk — just results.',
+    headline: 'Rapid access to market-ready specialists with fees only on successful hire.',
+    desc: 'Our contingency model gives you immediate access to pre-vetted, market-ready specialists with fees payable only upon a successful hire. No retainer, no risk, just results.',
     bullets: [
-      'Zero upfront cost — pay only upon placement',
+      'Zero upfront cost; pay only upon placement',
       'Fast ready-to-interview shortlists',
       'Pre-screened against role, culture & competency',
       'Ideal for mid-level to senior specialist roles',
@@ -134,7 +134,7 @@ export default function Services() {
             </motion.h1>
             <motion.p variants={fadeUp}>
               Whether you are entering new international markets, scaling rapidly, or navigating
-              a critical leadership transition — our flexible engagement models adapt to your
+              a critical leadership transition, our flexible engagement models adapt to your
               exact workforce strategy.
             </motion.p>
             <motion.div variants={fadeUp} className={styles.headerCtas}>
@@ -211,7 +211,7 @@ export default function Services() {
                   <tr>
                     <td><strong>Direct Contingency Search</strong></td>
                     <td>Active specialist &amp; mid-senior hiring</td>
-                    <td>Zero upfront — fee only on hire</td>
+                    <td>Zero upfront; fee only on hire</td>
                     <td>3–7 business days</td>
                     <td>Client entity</td>
                   </tr>
@@ -281,7 +281,7 @@ export default function Services() {
               <span className="eyebrow eyebrow--light">Cross-Continental Execution</span>
               <h2>Global Reach. <em>Local Precision.</em></h2>
               <p>
-                XTS operates across three major talent corridors — combining deep regional market
+                XTS operates across three major talent corridors, combining deep regional market
                 intelligence with rigorous behavioral and competency assessments to build teams
                 that deliver immediate, measurable business impact.
               </p>

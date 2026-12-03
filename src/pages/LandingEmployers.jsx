@@ -27,7 +27,7 @@ const schema = z.object({
 })
 
 const whyPoints = [
-  { num: '01', tag: 'CONTINGENCY', title: 'Zero Risk Hiring', desc: 'Contingency model — fees payable only upon a successful hire.', image: '/assets/images/service-contingency.jpg' },
+  { num: '01', tag: 'CONTINGENCY', title: 'Zero Risk Hiring', desc: 'Contingency model with fees payable only upon a successful hire.', image: '/assets/images/service-contingency.jpg' },
   { num: '02', tag: 'RETAINED',    title: 'Leadership Precision', desc: 'Discreet retained search for C-Suite and senior mandates.', image: '/assets/images/service-retained.jpg' },
   { num: '03', tag: 'CONTRACT',    title: 'Pre-Vetted Shortlists', desc: 'Ready-to-interview tech & product specialists delivered fast.', image: '/assets/images/service-contract.jpg' },
   { num: '04', tag: 'GLOBAL EOR',  title: 'Cross-Border Payroll', desc: 'Hire across India, APAC & North America under XTS payroll.', image: '/assets/images/service-eor.jpg' },
@@ -60,7 +60,7 @@ export default function LandingEmployers() {
   return (
     <>
       <SeoHead
-        title="For Employers — Precision Hiring & Global EOR"
+        title="For Employers: Precision Hiring & Global EOR"
         description="Partner with Xclusive Talent Solutions for retained executive search, zero-risk contingency hiring, contract staff augmentation, and compliant Global EOR across India, APAC, and North America."
         path="/hire"
       />
@@ -75,7 +75,7 @@ export default function LandingEmployers() {
               </h1>
               <p>
                 Access discreet retained search, direct contingency hiring, contract staff augmentation,
-                and compliant remote/EOR workforces — with fast, pre-vetted shortlists delivered to your inbox.
+                and compliant remote/EOR workforces with fast, pre-vetted shortlists delivered to your inbox.
               </p>
               <ul className={styles.heroChecks}>
                 {[
@@ -102,7 +102,7 @@ export default function LandingEmployers() {
             >
               <div className={styles.formHeader}>
                 <h2>Start Your Search</h2>
-                <p>Tell us what you need — we will respond within 24 hours.</p>
+                <p>Tell us what you need and we will respond within 24 hours.</p>
               </div>
               {submitted ? (
                 <div className="form-success-box">
@@ -206,7 +206,7 @@ export default function LandingEmployers() {
           <motion.div className="section-heading" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
             <span className="eyebrow">Hiring Partner Advantage</span>
             <h2>Why Partner With <em>XTS?</em></h2>
-            <p>Speed, precision, and global reach — built for high-growth organizations.</p>
+            <p>Speed, precision, and global reach built for high-growth organizations.</p>
           </motion.div>
           <motion.div className={styles.whyPhotoGrid} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
             {whyPoints.map(w => (

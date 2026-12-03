@@ -35,7 +35,7 @@ const engagementModels = [
     speed: '3–7 business days',
     idealFor: 'Mid-to-Senior Tech, Product & Functional Roles',
     compliance: 'Client Payroll',
-    desc: 'Rapid, zero-risk access to pre-vetted, market-ready specialists — delivering interview-ready shortlists fast with fees payable only on hire.',
+    desc: 'Rapid, zero-risk access to pre-vetted, market-ready specialists, delivering interview-ready shortlists fast with fees payable only on hire.',
     bullets: [
       'Pay only upon successful hire',
       'Fast ready-to-interview shortlists',
@@ -86,7 +86,7 @@ const engagementModels = [
     title: 'Remote Workforce & EOR',
     headerColor: 'deep',
     fee: 'Managed XTS Payroll',
-    speed: 'Days — No Local Entity Needed',
+    speed: 'Days (No Local Entity Needed)',
     idealFor: 'Cross-Border Teams Across India, APAC & NA',
     compliance: 'Full Statutory Compliance',
     desc: 'Seamless cross-border hiring across India, APAC, and North America managed under XTS payroll with full onboarding & statutory compliance.',
@@ -251,7 +251,7 @@ export default function Home() {
               </p>
               <p className={styles.heroSub}>
                 At <strong>Xclusive Talent Solutions</strong>, we pair scaling businesses across India
-                with high-signal leaders and specialists&mdash;curated from the communities and
+                with high-signal leaders and specialists, curated from the communities and
                 ecosystems where real talent thrives.
               </p>
             </motion.div>
@@ -309,7 +309,7 @@ export default function Home() {
               </div>
               <p>
                 &ldquo;Deep regional market intelligence combined with rigorous behavioral
-                and competency assessments — building teams that deliver immediate,
+                and competency assessments, building teams that deliver immediate,
                 measurable business impact.&rdquo;
               </p>
               <div className={styles.floatingStars}>
@@ -457,7 +457,7 @@ export default function Home() {
               <em>Every Core Discipline</em>
             </h2>
             <p>
-              From niche AI &amp; cloud specialists to transformational C-Suite executives —
+              From niche AI &amp; cloud specialists to transformational C-Suite executives,
               explore the verticals where XTS delivers immediate impact.
             </p>
           </motion.div>
@@ -625,7 +625,7 @@ export default function Home() {
             >
               <div className={styles.leaderPortraitCol}>
                 <div className={styles.portraitWrap}>
-                  <img src="/assets/images/founder-ramani.webp" alt="Ramani Amar — APAC & India Talent Leader" loading="lazy" />
+                  <img src="/assets/images/founder-ramani.webp" alt="Ramani Amar, APAC & India Talent Leader" loading="lazy" />
                   <span className={styles.cornerBadge} title="Award-Winning HR Leader">
                     <FaTrophy size={16} />
                   </span>
