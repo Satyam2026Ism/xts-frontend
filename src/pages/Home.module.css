@@ -296,6 +296,8 @@
 .modelHeader {
   padding: 1.45rem 1.45rem 1.35rem;
   color: #ffffff;
+  display: flex;
+  flex-direction: column;
 }
 .header_azure { background: linear-gradient(135deg, #013b43, #01535e); }
 .header_olive { background: linear-gradient(135deg, #5d7b25, #769934); }
@@ -306,6 +308,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
   margin-bottom: 1rem;
 }
 
@@ -319,6 +322,7 @@
   justify-content: center;
   font-size: 0.78rem;
   font-weight: 800;
+  flex-shrink: 0;
 }
 
 .modelCodeBadge {
@@ -328,21 +332,25 @@
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.08em;
+  white-space: nowrap;
 }
 
 .modelEyebrow {
   display: block;
-  font-size: 0.68rem;
+  font-size: 0.64rem;
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
   opacity: 0.82;
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.35rem;
+  min-height: 1.35em;
 }
 
 .modelHeader h3 {
   font-size: 1.12rem;
   font-weight: 800;
   line-height: 1.25;
+  min-height: 2.5em;
 }
 
 .modelBody {
@@ -1160,6 +1168,11 @@
 }
 
 /* ── RESPONSIVE ───────────────────────────────────────────────── */
+@media (max-width: 1320px) and (min-width: 1121px) {
+  .modelHeader { padding: 1.35rem 1.2rem 1.25rem; }
+  .modelEyebrow { font-size: 0.61rem; letter-spacing: 0.04em; }
+}
+
 @media (max-width: 1120px) {
   .modelsGrid { grid-template-columns: repeat(2, 1fr); }
   .photoGrid  { grid-template-columns: repeat(2, 1fr); }
@@ -1180,6 +1193,7 @@
   .hero { padding: 105px 0 4rem; }
   .heroPhoto { height: 290px; }
   .modelsGrid, .photoGrid, .advantageList { grid-template-columns: 1fr; }
+  .modelHeader h3 { min-height: auto; }
   .leaderDarkCard { grid-template-columns: 1fr; }
   .portraitWrap img { height: 260px; }
   .flowStepper { border-radius: 14px; justify-content: flex-start; }
