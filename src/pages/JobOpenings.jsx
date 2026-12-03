@@ -69,7 +69,20 @@ const SAMPLE = [
     tags: ['Agile', 'Scrum', 'Project Management', 'SAFe'],
     description: 'Lead agile delivery across global distributed teams with a strong track record in scrum methodology.',
   },
+  {
+    _id: '6',
+    title: 'Quality Analysts',
+    location: 'Hybrid / Remote (Bengaluru / Mumbai)',
+    experience: '3–6 years',
+    salaryRange: 'Market / Role-Dependent',
+    type: 'Full-Time',
+    category: 'Technology',
+    tags: ['QA', 'Quality Assurance', 'Automation Testing', 'Manual QA'],
+    description: 'Drive test planning, API/UI automation frameworks, and release quality validation across web, mobile, and enterprise platforms.',
+  },
 ]
+
+const QA_FALLBACK = SAMPLE[5]
 
 export default function JobOpenings() {
   const [jobs, setJobs] = useState([])
@@ -80,7 +93,14 @@ export default function JobOpenings() {
 
   useEffect(() => {
     axios.get('/api/jobs')
-      .then(r => setJobs(Array.isArray(r.data) && r.data.length > 0 ? r.data : SAMPLE))
+      .then(r => {
+        if (Array.isArray(r.data) && r.data.length > 0) {
+          const hasQa = r.data.some(j => /quality analyst/i.test(j.title))
+          setJobs(hasQa ? r.data : [...r.data, QA_FALLBACK])
+        } else {
+          setJobs(SAMPLE)
+        }
+      })
       .catch(() => setJobs(SAMPLE))
       .finally(() => setLoading(false))
   }, [])

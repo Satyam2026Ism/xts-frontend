@@ -38,9 +38,9 @@ export default function Footer() {
           </Link>
           <span className={styles.brandEyebrow}>PRECISION TALENT ADVISORY</span>
           <p className={styles.tagline}>
-            Bridging ambitious organizations and exceptional leaders across India,
-            APAC, and North America through retained search, contingency, contract
-            staffing, and compliant global EOR.
+            At <strong>Xclusive Talent Solutions</strong>, we pair scaling businesses across India
+            with high-signal leaders and specialists, curated from the communities and ecosystems
+            where real talent thrives.
           </p>
           <div className={styles.contactStack}>
             <a href="mailto:contact@xclusivetalentsolutions.com" className={styles.contactItem}>

@@ -811,8 +811,8 @@
 
 .previewJobsGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
   margin-bottom: 3rem;
 }
 
@@ -820,7 +820,7 @@
   background: var(--off-white);
   border: 1px solid var(--border-gray);
   border-radius: 16px;
-  padding: 1.65rem;
+  padding: 1.45rem;
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
@@ -1137,6 +1137,7 @@
 @media (max-width: 1120px) {
   .modelsGrid { grid-template-columns: repeat(2, 1fr); }
   .photoGrid  { grid-template-columns: repeat(2, 1fr); }
+  .previewJobsGrid { grid-template-columns: repeat(2, 1fr); }
   .leadershipGrid { grid-template-columns: 1fr; }
 }
 
@@ -1145,7 +1146,7 @@
   .heroPillars { grid-template-columns: repeat(2, 1fr); }
   .floatingCard { left: 16px; right: 16px; max-width: none; }
   .advantageSplit { grid-template-columns: 1fr; gap: 2.5rem; }
-  .previewJobsGrid, .testimonialsGrid { grid-template-columns: 1fr; }
+  .testimonialsGrid { grid-template-columns: 1fr; }
   .showcaseBox { grid-template-columns: 1fr; padding: 1.25rem; }
   .spotlightMeta { grid-template-columns: repeat(2, 1fr); }
 }
@@ -1153,7 +1154,7 @@
 @media (max-width: 640px) {
   .hero { padding: 105px 0 4rem; }
   .heroPhoto { height: 290px; }
-  .modelsGrid, .photoGrid, .advantageList { grid-template-columns: 1fr; }
+  .modelsGrid, .photoGrid, .advantageList, .previewJobsGrid { grid-template-columns: 1fr; }
   .modelHeader h3 { min-height: auto; }
   .leaderHighlightGrid { grid-template-columns: 1fr; }
   .flowStepper { border-radius: 14px; justify-content: flex-start; }

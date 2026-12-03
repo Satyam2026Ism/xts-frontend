@@ -70,6 +70,10 @@ a.stripItem:hover { opacity: 0.85; text-decoration: underline; }
   margin-bottom: 1.4rem;
   max-width: 340px;
 }
+.tagline strong {
+  color: #ffffff;
+  font-weight: 700;
+}
 
 .contactStack {
   display: flex;

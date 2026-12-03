@@ -157,15 +157,6 @@ const talentVerticals = [
 
 const FALLBACK_JOBS = [
   {
-    _id: '1',
-    title: 'VP / Head of Engineering or Product',
-    location: 'Bengaluru / Hybrid or Remote (APAC / North America)',
-    experience: '12+ years',
-    salaryRange: 'Competitive / Confidential',
-    type: 'Retained',
-    category: 'Leadership',
-  },
-  {
     _id: '2',
     title: 'Full-Stack / Cloud Web Developer',
     location: 'Remote / Bengaluru',
@@ -183,7 +174,27 @@ const FALLBACK_JOBS = [
     type: 'Full-Time',
     category: 'Data',
   },
+  {
+    _id: '4',
+    title: 'UX / UI Designer',
+    location: 'Remote / Mumbai or Bengaluru',
+    experience: '3–6 years',
+    salaryRange: 'Market / Role-Dependent',
+    type: 'Full-Time',
+    category: 'Design',
+  },
+  {
+    _id: '6',
+    title: 'Quality Analysts',
+    location: 'Hybrid / Remote (Bengaluru / Mumbai)',
+    experience: '3–6 years',
+    salaryRange: 'Market / Role-Dependent',
+    type: 'Full-Time',
+    category: 'Technology',
+  },
 ]
+
+const QA_FALLBACK_JOB = FALLBACK_JOBS[3]
 
 export default function Home() {
   const [activeModel, setActiveModel] = useState(0)
@@ -194,7 +205,8 @@ export default function Home() {
     axios.get('/api/jobs')
       .then(res => {
         if (Array.isArray(res.data) && res.data.length > 0) {
-          setFeaturedJobs(res.data.slice(0, 3))
+          const hasQa = res.data.some(j => /quality analyst/i.test(j.title))
+          setFeaturedJobs(hasQa ? res.data.slice(0, 4) : [...res.data.slice(0, 3), QA_FALLBACK_JOB])
         }
       })
       .catch(() => {})
@@ -763,16 +775,16 @@ export default function Home() {
             <div className={styles.showcaseBox}>
               <div className={styles.showcaseCol}>
                 <span className="eyebrow">How XTS Delivers Outcomes</span>
-                <h3>Precision Casting Across Borders</h3>
+                <h3>Precision Casting Across India</h3>
                 <p>
-                  Every mandate blends deep regional market intelligence across India, APAC,
-                  and North America with structured behavioral &amp; competency assessments
-                  led by senior talent advisors.
+                  Every search blends deep Indian market intelligence and creative community
+                  sourcing with AI screening speed and behavioral assessments led by seasoned
+                  talent advisors.
                 </p>
                 <div className={styles.outcomeMetrics}>
-                  <div><strong>48hr</strong><span>Tech Surge shortlists</span></div>
-                  <div><strong>0%</strong><span>Upfront contingency fee</span></div>
-                  <div><strong>100%</strong><span>EOR statutory compliance</span></div>
+                  <div><strong>48hr</strong><span>Curated Shortlist Delivery</span></div>
+                  <div><strong>0%</strong><span>Upfront Contingency Fee</span></div>
+                  <div><strong>100%</strong><span>Compliant India EOR</span></div>
                 </div>
                 <Link to="/hire" className={styles.inlineAction}>
                   Start a Hiring Mandate <FaArrowRight size={12} />

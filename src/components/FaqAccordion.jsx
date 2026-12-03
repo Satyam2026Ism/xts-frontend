@@ -6,7 +6,7 @@ import styles from './FaqAccordion.module.css'
 export const XTS_FAQS = [
   {
     q: 'What regions and markets does Xclusive Talent Solutions (XTS) serve?',
-    a: 'XTS operates across India, Asia-Pacific (APAC), and North America (US & Canada), combining APAC & India executive TA leadership with our Canadian Managing Partner’s commercial footprint across North America.',
+    a: 'Xclusive Talent Solutions (XTS) serves organizations across PAN India and APAC markets, delivering executive search, contingency hiring, contract staffing, and compliant remote and EOR workforce solutions.',
   },
   {
     q: 'What is the difference between Direct Contingency Search and Retained Search?',
@@ -14,7 +14,7 @@ export const XTS_FAQS = [
   },
   {
     q: 'How does XTS Employer of Record (EOR) simplify cross-border remote hiring?',
-    a: 'Our Remote Workforce & EOR model lets you hire specialists across India, APAC, and North America directly under XTS payroll, including full onboarding and statutory compliance, eliminating the cost and delay of setting up a local legal entity.',
+    a: 'Our Remote Workforce & EOR model lets you hire specialists across India and APAC directly under XTS payroll, including full onboarding and statutory compliance, eliminating the cost and delay of setting up a local legal entity.',
   },
   {
     q: 'How quickly can XTS deliver tech, AI/ML, and product shortlists?',
