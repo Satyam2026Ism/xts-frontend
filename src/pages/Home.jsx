@@ -344,12 +344,12 @@ export default function Home() {
           >
             <span className="eyebrow">Tailored Engagement Models</span>
             <h2>
-              How We Help Organizations Scale{' '}
-              <em>Without Borders</em>
+              Built for Organizations Scaling{' '}
+              <em>In India</em>
             </h2>
             <p>
-              Whether you are entering new international markets, scaling rapidly, or
-              navigating a critical leadership transition, our models adapt to your workforce strategy.
+              From high-growth Indian startups to established enterprises navigating leadership
+              transitions, our hiring models adapt seamlessly to your workforce goals.
             </p>
           </motion.div>
 

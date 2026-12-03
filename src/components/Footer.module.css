@@ -94,22 +94,12 @@ a.stripItem:hover { opacity: 0.85; text-decoration: underline; }
 }
 
 .links h4, .actionsCol h4 {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
   font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #ffffff;
   margin-bottom: 0.45rem;
-}
-
-.dash {
-  width: 16px;
-  height: 2px;
-  background: var(--green-500);
-  display: inline-block;
 }
 
 .links a {

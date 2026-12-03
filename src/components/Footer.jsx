@@ -54,7 +54,7 @@ export default function Footer() {
 
         {/* Platform links */}
         <div className={styles.links}>
-          <h4><span className={styles.dash} /> Platform</h4>
+          <h4>Platform</h4>
           <Link to="/">Home</Link>
           <Link to="/services">Services Overview</Link>
           <Link to="/services#engagement-models">Engagement Models</Link>
@@ -64,7 +64,7 @@ export default function Footer() {
 
         {/* Explore links */}
         <div className={styles.links}>
-          <h4><span className={styles.dash} /> Explore</h4>
+          <h4>Explore</h4>
           <Link to="/jobs">Active Job Openings</Link>
           <Link to="/hire">Employers Portal</Link>
           <Link to="/candidates">Candidate Registration</Link>
@@ -74,7 +74,7 @@ export default function Footer() {
 
         {/* Quick Actions column */}
         <div className={styles.actionsCol}>
-          <h4><span className={styles.dash} /> Quick Actions</h4>
+          <h4>Quick Actions</h4>
           <div className={styles.actionBtns}>
             <Link to="/hire" className={styles.actionPrimary}>
               <span>Hire Talent</span>
