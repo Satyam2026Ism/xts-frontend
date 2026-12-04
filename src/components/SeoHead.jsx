@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-const SITE_ORIGIN = 'https://xts-frontend.netlify.app'
+const SITE_ORIGIN = 'https://xclusivetalentsolutions.com'
 const DEFAULT_IMAGE = `${SITE_ORIGIN}/assets/images/og-cover.jpg`
 
 function setMetaTag(selector, attr, value) {

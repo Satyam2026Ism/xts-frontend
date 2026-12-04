@@ -23,5 +23,5 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://xts-frontend.netlify.app/sitemap.xml
-# LLMs summary: https://xts-frontend.netlify.app/llms.txt
+Sitemap: https://xclusivetalentsolutions.com/sitemap.xml
+# LLMs summary: https://xclusivetalentsolutions.com/llms.txt

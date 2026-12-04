@@ -1,27 +1,29 @@
 # Xclusive Talent Solutions LLP (XTS)
 
-> Xclusive Talent Solutions LLP (XTS) is a precision recruitment and agile workforce advisory bridging high-growth organizations with leadership, technology, AI, product, creative, and remote talent across India, APAC, and North America.
+> Xclusive Talent Solutions LLP (XTS) pairs scaling businesses across India and APAC with high-signal leaders, specialists, agile tech teams, remote EOR workforces, and talent transformation programs.
 
 ## Core Pages
-- [Home](https://xts-frontend.netlify.app/): Overview of XTS capabilities, engagement models, leadership pedigree, and active roles.
-- [Services & Capabilities](https://xts-frontend.netlify.app/services): Detailed breakdown of Retained Search, Direct Contingency Search, Contract Staffing, and Employer of Record (EOR).
-- [Active Job Openings](https://xts-frontend.netlify.app/jobs): Live mandates across leadership, technology, data, product, and design.
-- [For Employers / Hiring Partners](https://xts-frontend.netlify.app/hire): Dedicated intake portal for organizations hiring across India, APAC, and North America.
-- [Tech & AI Surge](https://xts-frontend.netlify.app/tech-surge): Fast-track 48-hour shortlist program for AI/ML, full-stack, QA, UX/UI, and product specialists.
-- [For Candidates](https://xts-frontend.netlify.app/candidates): Candidate network overview and registration portal.
-- [Contact](https://xts-frontend.netlify.app/contact): Direct inquiry form, email, phone, and WhatsApp contact channels.
+- [Home](https://xclusivetalentsolutions.com/): Overview of XTS capabilities, engagement models, leadership pedigree, and active mandates.
+- [Services & Capabilities](https://xclusivetalentsolutions.com/services): Retained Search, Direct Contingency Search, Contract Staffing, Remote Workforce & EOR, and Talent Transformation & Capability Building.
+- [Active Job Openings](https://xclusivetalentsolutions.com/jobs): Live mandates across leadership, technology, AI/ML, QA, data, product, and design.
+- [For Employers / Hiring Partners](https://xclusivetalentsolutions.com/hire): Intake portal for organizations hiring across India and APAC.
+- [Tech & AI Surge](https://xclusivetalentsolutions.com/tech-surge): Fast-track 48-hour shortlist program for AI/ML, full-stack, QA, UX/UI, and product specialists.
+- [For Candidates](https://xclusivetalentsolutions.com/candidates): Candidate network overview and registration portal.
+- [Contact](https://xclusivetalentsolutions.com/contact): Direct inquiry form, email, phone, and WhatsApp contact channels.
 
-## Engagement Models
+## Engagement Models & Services
 - **Direct Contingency Search**: Zero upfront cost; fees payable only upon successful hire; rapid access to pre-vetted, market-ready specialists.
 - **Leadership & Discreet Retained Search**: Confidential C-Suite, VP, and senior executive headhunting tapping passive leadership talent pools and succession pipelines.
 - **Contract Hiring & Staff Augmentation**: On-demand project specialists across AI, engineering, product, UX/UI, QA, and functional domains with zero permanent headcount overhead.
-- **Remote Workforce & Employer of Record (EOR)**: Cross-border hiring across India, APAC, and North America managed under XTS payroll with full onboarding and statutory compliance.
+- **Remote & EOR Solutions**: Build distributed teams across India with seamless onboarding, statutory compliance, and payroll management handled under XTS without local entity setup.
+- **Talent Transformation & Capability Building**: Behavior-led learning interventions covering Leadership Transformation, High-Performance Culture & Team Chemistry, Executive & Workplace Communication, and Performance Acceleration & Ownership, plus New-Gen Training Modules.
 
-## Leadership Pedigree
-- **Ramani Amar** (APAC & India Leadership): 20+ years of HR & Talent Acquisition leadership across global organizations including Star Alliance, WPP, and McCann. Recognized as World HRD Congress Most Iconic HR Leader (2024) and HR Director of the Year (2021).
-- **Canadian Managing Partner** (North America Desk): Commercial and executive search reach across the US and Canada, with experience spanning Deloitte, enterprise telecommunications, and digital learning ecosystems.
+## Leadership Partners
+- **Ramani A** (New-Gen Recruitment & Talent Specialist): Two-plus decades of India and APAC talent leadership combined with new-gen AI sourcing, screening, and behavioral competency insight. Recognized as World HRD Congress Most Iconic HR Leader (2024) and HR Director of the Year (2021).
+- **Kunal K** (Business & Growth Leader): Background spanning Big 4 consulting (Deloitte), enterprise telecommunications, and digital learning ecosystems, leading commercial strategy, partnerships, and operational execution.
 
 ## Contact
+- Website: https://xclusivetalentsolutions.com
 - Email: contact@xclusivetalentsolutions.com
 - Phone / WhatsApp: +91 81059 74986
-- Regions Served: India, APAC, North America (US & Canada)
+- Regions Served: PAN India and APAC markets

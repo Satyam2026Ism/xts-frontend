@@ -130,7 +130,7 @@ export default function JobOpenings() {
         hiringOrganization: {
           '@type': 'Organization',
           name: 'Xclusive Talent Solutions LLP',
-          sameAs: 'https://xts-frontend.netlify.app',
+          sameAs: 'https://xclusivetalentsolutions.com',
         },
         jobLocation: {
           '@type': 'Place',
