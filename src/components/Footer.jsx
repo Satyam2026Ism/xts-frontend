@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom'
 import {
   FaPhone, FaEnvelope, FaWhatsapp,
-  FaGlobe, FaArrowRight, FaBolt
+  FaGlobe, FaArrowRight, FaBolt, FaLinkedinIn, FaInstagram
 } from 'react-icons/fa'
 import BrandLogo from './BrandLogo'
+import { LINKEDIN_URL, INSTAGRAM_URL } from '../config/links'
 import styles from './Footer.module.css'
 
 export default function Footer() {
@@ -88,6 +89,24 @@ export default function Footer() {
             </Link>
           </div>
           <div className={styles.socials}>
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className={styles.socialBtn}
+            >
+              <FaLinkedinIn size={16} />
+            </a>
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              className={styles.socialBtn}
+            >
+              <FaInstagram size={17} />
+            </a>
             <a
               href="https://wa.me/918105974986"
               target="_blank"

@@ -63,6 +63,38 @@
 }
 .contactItem a:hover { color: var(--green-700); }
 
+.socialActions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.socialLinksRow {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.liBtn,
+.igBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.68rem 1.15rem;
+  border-radius: 10px;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.88rem;
+  transition: var(--transition);
+}
+.liBtn { background: #0a66c2; }
+.igBtn { background: linear-gradient(135deg, #e1306c, #c13584); }
+.liBtn:hover,
+.igBtn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
 .waCta {
   display: inline-flex;
   align-items: center;

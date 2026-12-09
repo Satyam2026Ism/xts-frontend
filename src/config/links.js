@@ -3,3 +3,6 @@
 export const CANDIDATE_FORM_URL =
   import.meta.env.VITE_CANDIDATE_FORM_URL ||
   'https://docs.google.com/forms/d/e/1FAIpQLScBGHbbHeIfYDzavycwXuSbUKQ-rmorvCXdftkbEZGcBJBTAw/viewform?usp=header'
+
+export const LINKEDIN_URL = 'https://www.linkedin.com/company/xclusive-talent-solutions/'
+export const INSTAGRAM_URL = 'https://www.instagram.com/hr_xts/'

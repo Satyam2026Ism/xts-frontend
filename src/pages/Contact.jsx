@@ -8,9 +8,10 @@ import axios from 'axios'
 import { Link } from 'react-router-dom'
 import {
   FaPhone, FaEnvelope, FaWhatsapp, FaMapMarkerAlt,
-  FaPaperPlane, FaCheckCircle, FaArrowRight
+  FaPaperPlane, FaCheckCircle, FaArrowRight, FaLinkedinIn, FaInstagram
 } from 'react-icons/fa'
 import SeoHead from '../components/SeoHead'
+import { LINKEDIN_URL, INSTAGRAM_URL } from '../config/links'
 import styles from './Contact.module.css'
 
 const fadeUp = {
@@ -100,9 +101,19 @@ export default function Contact() {
                 ))}
               </div>
 
-              <a href="https://wa.me/918105974986" target="_blank" rel="noreferrer" className={styles.waCta}>
-                <FaWhatsapp size={20} /> Chat Instantly on WhatsApp
-              </a>
+              <div className={styles.socialActions}>
+                <a href="https://wa.me/918105974986" target="_blank" rel="noreferrer" className={styles.waCta}>
+                  <FaWhatsapp size={20} /> Chat Instantly on WhatsApp
+                </a>
+                <div className={styles.socialLinksRow}>
+                  <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="XTS on LinkedIn" className={styles.liBtn}>
+                    <FaLinkedinIn size={16} /> LinkedIn
+                  </a>
+                  <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="XTS on Instagram" className={styles.igBtn}>
+                    <FaInstagram size={17} /> Instagram
+                  </a>
+                </div>
+              </div>
 
               <div className={styles.quickLinks}>
                 <p className={styles.quickLabel}>Dedicated Portals</p>

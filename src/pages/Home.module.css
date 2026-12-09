@@ -657,11 +657,13 @@
 }
 .cPill:hover { transform: translateY(-2px); filter: brightness(1.06); }
 
-.cWhatsapp { background: #25d366; }
-.cEmail    { background: var(--azure-700); }
-.cPhone    { background: var(--green-700); }
-.cSurge    { background: #012c32; }
-.cRoles    { background: var(--azure-500); }
+.cLinkedin  { background: #0a66c2; }
+.cInstagram { background: linear-gradient(135deg, #e1306c, #c13584); }
+.cWhatsapp  { background: #25d366; }
+.cEmail     { background: var(--azure-700); }
+.cPhone     { background: var(--green-700); }
+.cSurge     { background: #012c32; }
+.cRoles     { background: var(--azure-500); }
 
 .leadershipGrid {
   display: grid;

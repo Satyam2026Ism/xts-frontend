@@ -5,10 +5,12 @@ import axios from 'axios'
 import {
   FaArrowRight, FaStar, FaTrophy, FaCheckCircle,
   FaWhatsapp, FaEnvelope, FaPhone, FaBolt,
-  FaMapMarkerAlt, FaClock, FaBriefcase, FaMedal, FaUsers, FaQuoteLeft
+  FaMapMarkerAlt, FaClock, FaBriefcase, FaMedal, FaUsers, FaQuoteLeft,
+  FaLinkedinIn, FaInstagram
 } from 'react-icons/fa'
 import SeoHead from '../components/SeoHead'
 import FaqAccordion, { XTS_FAQS } from '../components/FaqAccordion'
+import { LINKEDIN_URL, INSTAGRAM_URL } from '../config/links'
 import styles from './Home.module.css'
 
 const fadeUp = {
@@ -590,6 +592,12 @@ export default function Home() {
         <div className={`container ${styles.connectInner}`}>
           <span className={styles.connectLabel}>CONNECT WITH XTS</span>
           <div className={styles.connectPills}>
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className={`${styles.cPill} ${styles.cLinkedin}`}>
+              <FaLinkedinIn /> LinkedIn
+            </a>
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className={`${styles.cPill} ${styles.cInstagram}`}>
+              <FaInstagram /> Instagram
+            </a>
             <a href="https://wa.me/918105974986" target="_blank" rel="noreferrer" className={`${styles.cPill} ${styles.cWhatsapp}`}>
               <FaWhatsapp /> WhatsApp
             </a>
