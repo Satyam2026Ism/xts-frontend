@@ -1,4 +1,5 @@
-// Replace the fallback URL below with your real Google Form link,
-// or set VITE_CANDIDATE_FORM_URL in Netlify Environment Variables.
+// Google Form intake URL for candidate registration (/candidates "Fill The Form" buttons).
+// Can also be overridden via VITE_CANDIDATE_FORM_URL at build time.
 export const CANDIDATE_FORM_URL =
-  import.meta.env.VITE_CANDIDATE_FORM_URL || 'https://docs.google.com/forms/'
+  import.meta.env.VITE_CANDIDATE_FORM_URL ||
+  'https://docs.google.com/forms/d/e/1FAIpQLScBGHbbHeIfYDzavycwXuSbUKQ-rmorvCXdftkbEZGcBJBTAw/viewform?usp=header'
