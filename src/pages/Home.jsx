@@ -300,7 +300,7 @@ export default function Home() {
                 src="/assets/images/hero-leadership.jpg"
                 alt="Xclusive Talent Solutions Executive Leadership"
                 className={styles.heroPhoto}
-                fetchPriority="high"
+                loading="eager"
               />
               <div className={styles.heroPhotoFade} />
             </div>

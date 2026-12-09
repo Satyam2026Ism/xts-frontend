@@ -1,7 +1,7 @@
 .footer {
   background: var(--azure-900);
   color: rgba(255, 255, 255, 0.85);
-  margin-top: auto;
+  margin-top: 4.5rem;
 }
 
 /* ── Top Diagonal-Striped Olive Contact Banner ──────────────── */
@@ -38,12 +38,12 @@
 a.stripItem:hover { opacity: 0.85; text-decoration: underline; }
 
 /* ── Main Grid ──────────────────────────────────────────────── */
-.grid {
+.footer .grid {
   display: grid;
   grid-template-columns: 1.65fr 1fr 1fr 1.25fr;
   gap: 3rem;
-  padding-top: 4rem;
-  padding-bottom: 3.5rem;
+  padding-top: 4.5rem;
+  padding-bottom: 4rem;
 }
 
 .logoPill {
@@ -225,10 +225,10 @@ a.stripItem:hover { opacity: 0.85; text-decoration: underline; }
 .bottomLinks a:hover { color: #ffffff; }
 
 @media (max-width: 1024px) {
-  .grid { grid-template-columns: 1fr 1fr; gap: 2.25rem; }
+  .footer .grid { grid-template-columns: 1fr 1fr; gap: 2.25rem; }
 }
 @media (max-width: 600px) {
-  .grid { grid-template-columns: 1fr; }
+  .footer .grid { grid-template-columns: 1fr; }
   .stripInner { gap: 1rem; justify-content: flex-start; }
   .bottomInner { flex-direction: column; text-align: center; }
 }
