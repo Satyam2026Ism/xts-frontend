@@ -100,7 +100,7 @@ const engagementModels = [
 ]
 
 const marqueeItems = [
-  'India · APAC · North America',
+  'PAN-India Talent Advisory',
   'Executive Retained Search',
   'AI / ML & Data Engineering',
   '48-Hour Tech Shortlists',
@@ -235,8 +235,8 @@ export default function Home() {
   return (
     <>
       <SeoHead
-        title="Executive Search, Tech Staffing & Global EOR"
-        description="Xclusive Talent Solutions LLP (XTS) bridges high-growth organizations with vetted leadership, AI/ML, tech, product, and remote talent across India, APAC, and North America."
+        title="Executive Search, Tech Staffing & Remote EOR"
+        description="Xclusive Talent Solutions LLP (XTS) bridges scaling organizations across India with vetted leadership, AI/ML, tech, product, and remote talent."
         path="/"
         jsonLd={homeFaqSchema}
       />
@@ -316,7 +316,7 @@ export default function Home() {
                 <span className={styles.floatingIcon}><FaStar size={14} /></span>
                 <div>
                   <strong>Precision Talent Casting</strong>
-                  <span>APAC · India · North America</span>
+                  <span>PAN-India Executive &amp; Tech Advisory</span>
                 </div>
               </div>
               <p>
@@ -643,7 +643,7 @@ export default function Home() {
               <h3>Ramani A</h3>
               <p className={styles.leaderSub}>New-Gen Recruitment &amp; Talent Specialist · 20+ Years Experience</p>
               <p className={styles.leaderBio}>
-                Combining two-plus decades of India and APAC talent leadership with new-gen AI sourcing
+                Combining two-plus decades of Pan-India talent leadership with new-gen AI sourcing
                 and screening, Ramani pairs data-smart speed with deep behavioral competency insight. She is
                 passionate about getting the right people into the right seats shaping cohesive teams that
                 elevate culture, execution, and business impact.

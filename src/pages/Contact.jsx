@@ -31,7 +31,7 @@ const contactDetails = [
   { icon: <FaPhone size={20} />,        label: 'Phone',   value: '+91 81059 74986',                     href: 'tel:+918105974986' },
   { icon: <FaEnvelope size={20} />,     label: 'Email',   value: 'contact@xclusivetalentsolutions.com', href: 'mailto:contact@xclusivetalentsolutions.com' },
   { icon: <FaWhatsapp size={20} />,     label: 'WhatsApp',value: '+91 81059 74986',                     href: 'https://wa.me/918105974986' },
-  { icon: <FaMapMarkerAlt size={20} />, label: 'Regions', value: 'India | APAC | North America',        href: null },
+  { icon: <FaMapMarkerAlt size={20} />, label: 'Regions', value: 'PAN India (Remote, Hybrid & On-Site)', href: null },
 ]
 
 export default function Contact() {
@@ -57,7 +57,7 @@ export default function Contact() {
     <>
       <SeoHead
         title="Contact Xclusive Talent Solutions"
-        description="Reach XTS for executive retained search, contingency hiring, contract staffing, Global EOR, or candidate inquiries across India, APAC, and North America."
+        description="Reach XTS for executive retained search, contingency hiring, contract staffing, Remote & EOR solutions, or candidate inquiries across India."
         path="/contact"
       />
 
@@ -67,8 +67,8 @@ export default function Contact() {
             <motion.span variants={fadeUp} className={styles.breadcrumb}>Contact Desk</motion.span>
             <motion.h1 variants={fadeUp}>Let&rsquo;s Start a <em>Conversation</em></motion.h1>
             <motion.p variants={fadeUp}>
-              Whether you need to hire leadership &amp; tech talent, explore roles across borders,
-              or discuss a global EOR workforce, our advisors respond within 24 business hours.
+              Whether you need to hire leadership &amp; tech talent, explore roles across Indian cities,
+              or discuss a remote EOR workforce, our advisors respond within 24 business hours.
             </motion.p>
           </motion.div>
         </div>
@@ -188,7 +188,7 @@ export default function Contact() {
           <div className={styles.nextStepsGrid}>
             {[
               { step: '01', title: 'We Review Your Brief', desc: 'Your inquiry goes directly to our talent advisory desk.' },
-              { step: '02', title: 'Specialist Assigned', desc: 'Matched to an APAC/India or North America domain lead.' },
+              { step: '02', title: 'Specialist Assigned', desc: 'Matched to a dedicated Pan-India domain and industry lead.' },
               { step: '03', title: '24-Hour Action Plan', desc: 'You receive clear timeline, engagement options & next steps.' },
             ].map(item => (
               <div key={item.step} className={styles.nextStepCard}>

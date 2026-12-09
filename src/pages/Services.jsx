@@ -63,17 +63,17 @@ const models = [
   },
   {
     num: '04',
-    tag: 'Cross-Border',
+    tag: 'Remote & Flexible',
     title: 'Remote Workforce & Employer of Record (EOR)',
-    headline: 'Seamless global hiring managed under XTS payroll.',
-    desc: 'Hire across India, APAC, and North America under XTS payroll with full onboarding and statutory compliance. Eliminate the cost and complexity of local entity setup.',
+    headline: 'Seamless distributed hiring across India managed under XTS payroll.',
+    desc: 'Build distributed teams across India under XTS payroll with full onboarding and statutory compliance. Eliminate the cost and complexity of local entity setup.',
     bullets: [
-      'Full payroll, onboarding & statutory compliance',
-      'India, APAC & North America regional coverage',
+      'Full payroll, onboarding & statutory compliance in India',
+      'PAN-India remote & multi-city coverage',
       'Eliminate local entity setup burdens',
-      'Effortless cross-border workforce expansion',
+      'Effortless distributed workforce scaling',
     ],
-    image: '/assets/images/service-eor.jpg',
+    image: '/assets/images/domain-remote-india.jpg',
     color: 'azure',
   },
 ]
@@ -184,7 +184,7 @@ export default function Services() {
     '@type': 'Service',
     serviceType: 'Executive Search, Recruitment, Talent Transformation & Employer of Record (EOR)',
     provider: { '@type': 'EmploymentAgency', name: 'Xclusive Talent Solutions LLP' },
-    areaServed: ['India', 'APAC', 'North America'],
+    areaServed: ['India'],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'XTS Recruitment, Training & Workforce Models',
@@ -208,8 +208,8 @@ export default function Services() {
   return (
     <>
       <SeoHead
-        title="Recruitment Services & Global EOR Models"
-        description="Explore XTS engagement models: Direct Contingency Search, Leadership & Discreet Retained Search, Contract Staff Augmentation, and Remote Workforce / EOR across India, APAC, and North America."
+        title="Recruitment Services, EOR & Capability Building"
+        description="Explore XTS engagement models: Direct Contingency Search, Leadership & Discreet Retained Search, Contract Staff Augmentation, Remote Workforce / EOR, and Talent Transformation across India."
         path="/services"
         jsonLd={serviceSchema}
       />
@@ -226,7 +226,7 @@ export default function Services() {
               Tailored Recruitment &amp; <em>Workforce Solutions</em>
             </motion.h1>
             <motion.p variants={fadeUp}>
-              Whether you are entering new international markets, scaling rapidly, or navigating
+              Whether you are building new teams in India, scaling rapidly, or navigating
               a critical leadership transition, our flexible engagement models adapt to your
               exact workforce strategy.
             </motion.p>
@@ -246,7 +246,7 @@ export default function Services() {
           >
             <span className="eyebrow">Engagement Models</span>
             <h2>Four Ways to <em>Partner With XTS</em></h2>
-            <p>Precision search, contract velocity, and compliant cross-border workforce ownership.</p>
+            <p>Precision search, contract velocity, and compliant PAN-India workforce ownership.</p>
           </motion.div>
 
           <div className={styles.modelsList}>
@@ -324,7 +324,7 @@ export default function Services() {
                   </tr>
                   <tr>
                     <td><strong>Remote Workforce &amp; EOR</strong></td>
-                    <td>Cross-border teams without local entity</td>
+                    <td>Distributed teams across India without local entity</td>
                     <td>Managed XTS payroll</td>
                     <td>Fast onboarding</td>
                     <td>100% XTS statutory care</td>
@@ -466,17 +466,18 @@ export default function Services() {
         <div className="container">
           <motion.div className={styles.globalInner} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
             <motion.div variants={fadeUp}>
-              <span className="eyebrow eyebrow--light">Cross-Continental Execution</span>
-              <h2>Global Reach. <em>Local Precision.</em></h2>
+              <span className="eyebrow eyebrow--light">PAN-India Execution</span>
+              <h2>Pan-India Reach. <em>Precision Delivery.</em></h2>
               <p>
-                XTS operates across three major talent corridors, combining deep regional market
-                intelligence with rigorous behavioral and competency assessments to build teams
+                XTS operates across major Indian talent ecosystems and tech hubs, combining deep
+                market intelligence with rigorous behavioral and competency assessments to build teams
                 that deliver immediate, measurable business impact.
               </p>
               <div className={styles.regions}>
-                <span className={styles.regionBadge}>India</span>
-                <span className={styles.regionBadge}>APAC</span>
-                <span className={styles.regionBadge}>North America</span>
+                <span className={styles.regionBadge}>PAN India</span>
+                <span className={styles.regionBadge}>Bengaluru &amp; South</span>
+                <span className={styles.regionBadge}>Mumbai &amp; West</span>
+                <span className={styles.regionBadge}>Delhi NCR &amp; Hubs</span>
               </div>
               <Link to="/hire" className="btn btn-primary" style={{ marginTop: '2rem', display: 'inline-flex' }}>
                 Start a Search <FaArrowRight size={13} />
@@ -484,10 +485,10 @@ export default function Services() {
             </motion.div>
             <motion.div variants={fadeUp} className={styles.globalStats}>
               {[
-                { v: '20+', l: 'Years TA Leadership' },
-                { v: '10+', l: 'Markets Covered' },
-                { v: '48hr', l: 'Tech Shortlist Velocity' },
-                { v: '3',   l: 'Global Regions' },
+                { v: '20+',  l: 'Years Leadership Pedigree' },
+                { v: '8+',   l: 'Tech & Functional Verticals' },
+                { v: '48hr', l: 'Shortlist Turnaround' },
+                { v: '100%', l: 'Compliant India EOR' },
               ].map((s, i) => (
                 <div key={i} className={styles.globalStat}>
                   <strong>{s.v}</strong>

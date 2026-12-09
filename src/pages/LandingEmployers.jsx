@@ -30,12 +30,12 @@ const whyPoints = [
   { num: '01', tag: 'CONTINGENCY', title: 'Zero Risk Hiring', desc: 'Contingency model with fees payable only upon a successful hire.', image: '/assets/images/service-contingency.jpg' },
   { num: '02', tag: 'RETAINED',    title: 'Leadership Precision', desc: 'Discreet retained search for C-Suite and senior mandates.', image: '/assets/images/service-retained.jpg' },
   { num: '03', tag: 'CONTRACT',    title: 'Pre-Vetted Shortlists', desc: 'Ready-to-interview tech & product specialists delivered fast.', image: '/assets/images/service-contract.jpg' },
-  { num: '04', tag: 'GLOBAL EOR',  title: 'Cross-Border Payroll', desc: 'Hire across India, APAC & North America under XTS payroll.', image: '/assets/images/service-eor.jpg' },
+  { num: '04', tag: 'REMOTE & EOR', title: 'Managed India Payroll', desc: 'Build distributed teams across India under XTS payroll & compliance.', image: '/assets/images/domain-remote-india.jpg' },
 ]
 
 const countries = [
-  'India', 'United States', 'Canada', 'Singapore', 'Australia', 'United Kingdom',
-  'UAE', 'Malaysia', 'Germany', 'Japan', 'New Zealand', 'Other',
+  'PAN India (Remote / Hybrid)', 'Bengaluru', 'Mumbai', 'Delhi NCR',
+  'Hyderabad', 'Pune', 'Chennai', 'Kolkata', 'Ahmedabad', 'Other India City',
 ]
 
 export default function LandingEmployers() {
@@ -60,8 +60,8 @@ export default function LandingEmployers() {
   return (
     <>
       <SeoHead
-        title="For Employers: Precision Hiring & Global EOR"
-        description="Partner with Xclusive Talent Solutions for retained executive search, zero-risk contingency hiring, contract staff augmentation, and compliant Global EOR across India, APAC, and North America."
+        title="For Employers: Precision Hiring & Remote EOR"
+        description="Partner with Xclusive Talent Solutions for retained executive search, zero-risk contingency hiring, contract staff augmentation, and compliant remote EOR across India."
         path="/hire"
       />
       <section className={styles.hero}>
@@ -81,7 +81,7 @@ export default function LandingEmployers() {
                 {[
                   'Zero-risk contingency model',
                   'C-Suite to specialist roles',
-                  'India, APAC & North America coverage',
+                  'PAN-India remote, hybrid & executive coverage',
                   'Competency & behavioral precision casting',
                 ].map((pt, i) => (
                   <li key={i}><FaCheckCircle className={styles.checkIcon} /> {pt}</li>
@@ -143,7 +143,7 @@ export default function LandingEmployers() {
                   </div>
                   <div className="form-group">
                     <label>Phone *</label>
-                    <input {...register('phone')} placeholder="+91 / +1 ..." />
+                    <input {...register('phone')} placeholder="+91 98XXX XXXXX" />
                     {errors.phone && <p className="form-error">{errors.phone.message}</p>}
                   </div>
                 </div>
@@ -172,7 +172,7 @@ export default function LandingEmployers() {
                   <div className="form-group">
                     <label>Target Geography</label>
                     <select {...register('targetGeography')}>
-                      <option value="">Select country</option>
+                      <option value="">Select India location</option>
                       {countries.map(c => <option key={c}>{c}</option>)}
                     </select>
                   </div>
@@ -206,7 +206,7 @@ export default function LandingEmployers() {
           <motion.div className="section-heading" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
             <span className="eyebrow">Hiring Partner Advantage</span>
             <h2>Why Partner With <em>XTS?</em></h2>
-            <p>Speed, precision, and global reach built for high-growth organizations.</p>
+            <p>Speed, precision, and Pan-India reach built for high-growth organizations.</p>
           </motion.div>
           <motion.div className={styles.whyPhotoGrid} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
             {whyPoints.map(w => (
@@ -229,9 +229,9 @@ export default function LandingEmployers() {
       <section className="section">
         <div className="container">
           <motion.div className={styles.proofBanner} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
-            <div className={styles.proofStat}><strong>20+</strong><span>Years APAC &amp; India Expertise</span></div>
+            <div className={styles.proofStat}><strong>20+</strong><span>Years India TA Expertise</span></div>
             <div className={styles.proofDivider} />
-            <div className={styles.proofStat}><strong>10+</strong><span>Cross-Border Markets</span></div>
+            <div className={styles.proofStat}><strong>8+</strong><span>Tech &amp; Functional Verticals</span></div>
             <div className={styles.proofDivider} />
             <div className={styles.proofStat}><strong>500+</strong><span>Leaders &amp; Specialists Placed</span></div>
             <div className={styles.proofDivider} />

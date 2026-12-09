@@ -17,13 +17,13 @@ const SAMPLE = [
   {
     _id: '1',
     title: 'VP / Head of Engineering or Product',
-    location: 'Bengaluru / Hybrid or Remote (APAC / North America)',
+    location: 'Bengaluru / Hybrid or Remote (PAN India)',
     experience: '12+ years',
     salaryRange: 'Competitive / Confidential',
     type: 'Retained',
     category: 'Leadership',
-    tags: ['VP Engineering', 'Leadership', 'APAC', 'North America'],
-    description: 'Senior leadership role for a visionary engineering or product leader to drive technical strategy and cross-border team growth.',
+    tags: ['VP Engineering', 'Leadership', 'Executive Search', 'PAN India'],
+    description: 'Senior leadership role for a visionary engineering or product leader to drive technical strategy and multi-city team growth across India.',
   },
   {
     _id: '2',
@@ -45,7 +45,7 @@ const SAMPLE = [
     type: 'Full-Time',
     category: 'Data',
     tags: ['AI', 'Machine Learning', 'Data Science', 'Python'],
-    description: 'Join cutting-edge teams building AI/ML models and data pipelines across APAC and North America.',
+    description: 'Join cutting-edge teams building AI/ML models and data pipelines across leading Indian technology hubs.',
   },
   {
     _id: '4',
@@ -144,7 +144,7 @@ export default function JobOpenings() {
     <>
       <SeoHead
         title="Active Job Openings & Executive Mandates"
-        description="Browse live leadership, AI/ML, full-stack, cloud, UX/UI, and agile product roles across India, APAC, and North America at Xclusive Talent Solutions."
+        description="Browse live leadership, AI/ML, full-stack, cloud, QA, UX/UI, and agile product roles across India at Xclusive Talent Solutions."
         path="/jobs"
         jsonLd={jobsSchema}
       />
@@ -158,8 +158,8 @@ export default function JobOpenings() {
             <motion.span variants={fadeUp} className={styles.breadcrumb}>Active Mandates</motion.span>
             <motion.h1 variants={fadeUp}>Current <em>Job Openings</em></motion.h1>
             <motion.p variants={fadeUp}>
-              Explore live leadership, technology, design, and product mandates across India,
-              APAC, and North America. Submit your profile for immediate consideration.
+              Explore live leadership, technology, design, QA, and product mandates across
+              India. Submit your profile for immediate consideration.
             </motion.p>
           </motion.div>
         </div>

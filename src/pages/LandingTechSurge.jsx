@@ -30,13 +30,13 @@ const techRoles = [
   { num: '01', tag: 'AI & DATA',   label: 'AI / ML Engineers',     desc: 'Generative AI, LLM pipelines, MLOps, and predictive data science.', image: '/assets/images/domain-ai-ml.jpg' },
   { num: '02', tag: 'FULL-STACK',  label: 'Full-Stack & Cloud',    desc: 'React, Node.js, scalable cloud architectures, and DevOps.', image: '/assets/images/service-contract.jpg' },
   { num: '03', tag: 'UX & PRODUCT',label: 'UX / UI & Product',     desc: 'Figma systems, user research, product leads, and Agile delivery.', image: '/assets/images/domain-ux-product.jpg' },
-  { num: '04', tag: 'REMOTE EOR',  label: 'Global Tech Pods',      desc: 'Distributed QA, engineering & data pods managed under XTS payroll.', image: '/assets/images/service-eor.jpg' },
+  { num: '04', tag: 'REMOTE EOR',  label: 'Distributed Tech Pods', desc: 'QA, engineering & data pods across India managed under XTS payroll.', image: '/assets/images/domain-remote-india.jpg' },
 ]
 
 const stats = [
   { v: '48hr', l: 'Shortlist delivery' },
   { v: '100%', l: 'Pre-vetted talent' },
-  { v: '10+',  l: 'Global tech hubs' },
+  { v: '8+',   l: 'Tech verticals' },
   { v: '0',    l: 'Upfront risk' },
 ]
 
@@ -170,11 +170,12 @@ export default function LandingTechSurge() {
                   <div className="form-group">
                     <label>Target Geography</label>
                     <select {...register('targetGeography')}>
-                      <option value="">Select region</option>
-                      <option>India</option>
-                      <option>APAC</option>
-                      <option>North America</option>
-                      <option>Global / Remote</option>
+                      <option value="">Select India location</option>
+                      <option>PAN India (Remote / Hybrid)</option>
+                      <option>Bengaluru</option>
+                      <option>Mumbai / Pune</option>
+                      <option>Delhi NCR</option>
+                      <option>Hyderabad / Chennai</option>
                     </select>
                   </div>
                   <div className="form-group">

@@ -24,7 +24,7 @@ export default function Footer() {
           </a>
           <span className={styles.stripItem}>
             <FaGlobe size={14} />
-            <span><strong>India · APAC · North America</strong></span>
+            <span><strong>PAN-India Recruitment &amp; Talent Advisory</strong></span>
           </span>
         </div>
       </div>

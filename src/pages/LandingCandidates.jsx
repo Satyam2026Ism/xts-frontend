@@ -30,7 +30,7 @@ const highlightCards = [
 ]
 
 const benefits = [
-  { icon: <FaGlobe />,       title: 'Global Opportunities', desc: 'Access roles across India, APAC, and North America across remote, hybrid, and on-site setups.' },
+  { icon: <FaGlobe />,       title: 'PAN-India Opportunities', desc: 'Access roles across leading Indian cities and tech hubs in remote, hybrid, and on-site setups.' },
   { icon: <FaBriefcase />,   title: 'Leadership Mandates',  desc: 'Discreet access to senior and executive roles not advertised publicly.' },
   { icon: <FaCheckCircle />, title: 'Precision Matching',   desc: 'Behavioral and competency assessment for the right long-term role fit.' },
   { icon: <FaUserTie />,     title: 'Direct Exposure',      desc: 'Pre-vetted profiles are presented directly to CEOs and hiring leaders fast.' },
@@ -44,7 +44,7 @@ export default function LandingCandidates() {
     <>
       <SeoHead
         title="For Candidates: Join the XTS Talent Network"
-        description="Connect with high-growth leaders and global teams across APAC, India, and North America for discreet leadership, tech, AI, product, and remote roles."
+        description="Connect with high-growth leaders and scaling teams across India for discreet leadership, tech, AI, product, and remote roles."
         path="/candidates"
       />
       {/* ════════ HERO BANNER ════════ */}
@@ -55,11 +55,11 @@ export default function LandingCandidates() {
               <span className={styles.badge}>For Job Seekers &amp; Candidates</span>
               <h1>
                 Build What&rsquo;s Next. Connect With{' '}
-                <em>High-Growth Leaders &amp; Global Teams.</em>
+                <em>High-Growth Leaders &amp; Scaling Teams.</em>
               </h1>
               <p>
                 Access discreet leadership mandates, niche tech, product, and creative roles,
-                and flexible contract or remote opportunities across APAC, India, and North America.
+                and flexible contract or remote opportunities across India.
               </p>
 
               {selectedRole && (
@@ -73,7 +73,7 @@ export default function LandingCandidates() {
                   'Discreet leadership & executive mandates',
                   'Tech, AI, product, UX/UI & creative roles',
                   'On-Site, Hybrid, Remote & Contract opportunities',
-                  'APAC, India & North America coverage',
+                  'PAN-India remote, hybrid & on-site roles',
                 ].map((pt, i) => (
                   <li key={i}><FaCheckCircle className={styles.checkIcon} /> {pt}</li>
                 ))}
@@ -142,7 +142,7 @@ export default function LandingCandidates() {
             <h2>Why Join the <em>XTS Talent Network</em></h2>
             <p>
               At Xclusive Talent Solutions, we connect ambitious specialists and executives with
-              high-growth organizations across India, APAC, and North America, giving you direct
+              high-growth organizations across India, giving you direct
               visibility to opportunities that match your ambition.
             </p>
           </motion.div>
