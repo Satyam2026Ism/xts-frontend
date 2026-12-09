@@ -12,6 +12,7 @@ import JobOpenings from './pages/JobOpenings'
 import LandingEmployers from './pages/LandingEmployers'
 import LandingCandidates from './pages/LandingCandidates'
 import LandingTechSurge from './pages/LandingTechSurge'
+import PrivacyPolicy from './pages/PrivacyPolicy'
 import NotFound from './pages/NotFound'
 
 function ScrollToTop() {
@@ -55,9 +56,10 @@ export default function App() {
           <Route path="/jobs"       element={<JobOpenings />} />
           <Route path="/contact"    element={<Contact />} />
           <Route path="/hire"       element={<LandingEmployers />} />
-          <Route path="/candidates" element={<LandingCandidates />} />
-          <Route path="/tech-surge" element={<LandingTechSurge />} />
-          <Route path="*"          element={<NotFound />} />
+          <Route path="/candidates"     element={<LandingCandidates />} />
+          <Route path="/tech-surge"     element={<LandingTechSurge />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="*"              element={<NotFound />} />
         </Routes>
       </main>
       <Footer />
