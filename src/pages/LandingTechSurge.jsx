@@ -160,7 +160,7 @@ export default function LandingTechSurge() {
                     <select {...register('engagementModel')}>
                       <option value="">Select model</option>
                       <option>Contract / Staff Augmentation</option>
-                      <option>Direct / Contingency Hire</option>
+                      <option value="Contingency Hiring">Direct / Contingency Hire</option>
                       <option>Remote Workforce / EOR</option>
                       <option>Not Sure / Need Advice</option>
                     </select>
@@ -182,7 +182,7 @@ export default function LandingTechSurge() {
                     <label>Hiring Urgency</label>
                     <select {...register('hiringUrgency')}>
                       <option value="">Select timeline</option>
-                      <option>Immediate (this week)</option>
+                      <option value="Immediate">Immediate (this week)</option>
                       <option>Within 30 Days</option>
                       <option>Quarterly Pipeline</option>
                     </select>
