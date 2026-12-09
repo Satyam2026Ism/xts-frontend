@@ -1,6 +1,7 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
+import { trackMetaPageView } from './utils/metaPixel'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import FloatingWhatsApp from './components/FloatingWhatsApp'
@@ -30,12 +31,29 @@ function ScrollToTop() {
   return null
 }
 
+function MetaPixelTracker() {
+  const { pathname, search } = useLocation()
+  const isFirstLoad = useRef(true)
+
+  useEffect(() => {
+    // Initial page load already fires PageView from index.html.
+    if (isFirstLoad.current) {
+      isFirstLoad.current = false
+      return
+    }
+    trackMetaPageView()
+  }, [pathname, search])
+
+  return null
+}
+
 export default function App() {
   return (
     <BrowserRouter>
       <a href="#main-content" className="skip-link">Skip to content</a>
       <ScrollProgress />
       <ScrollToTop />
+      <MetaPixelTracker />
       <Toaster
         position="top-right"
         toastOptions={{

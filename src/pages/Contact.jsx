@@ -12,6 +12,7 @@ import {
 } from 'react-icons/fa'
 import SeoHead from '../components/SeoHead'
 import { LINKEDIN_URL, INSTAGRAM_URL } from '../config/links'
+import { trackMetaLead } from '../utils/metaPixel'
 import styles from './Contact.module.css'
 
 const fadeUp = {
@@ -44,6 +45,7 @@ export default function Contact() {
     setLoading(true)
     try {
       await axios.post('/api/contact', data)
+      trackMetaLead('Contact Form')
       toast.success("Message sent! We'll respond within 24 hours.")
       setSubmitted(true)
       reset()

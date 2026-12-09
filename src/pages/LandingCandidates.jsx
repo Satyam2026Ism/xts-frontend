@@ -5,6 +5,7 @@ import {
   FaGlobe, FaBriefcase, FaUserTie, FaWhatsapp
 } from 'react-icons/fa'
 import { CANDIDATE_FORM_URL } from '../config/links'
+import { trackMetaLead } from '../utils/metaPixel'
 import SeoHead from '../components/SeoHead'
 import styles from './LandingCandidates.module.css'
 
@@ -84,6 +85,7 @@ export default function LandingCandidates() {
                   href={CANDIDATE_FORM_URL}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackMetaLead('Candidate Google Form Hero')}
                   className="btn btn-primary"
                 >
                   Fill The Form <FaExternalLinkAlt size={12} />
@@ -118,6 +120,7 @@ export default function LandingCandidates() {
                   href={CANDIDATE_FORM_URL}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackMetaLead('Candidate Google Form Card')}
                   className={`btn btn-primary ${styles.cardBtn}`}
                 >
                   Fill The Form <FaArrowRight size={13} />
@@ -157,6 +160,7 @@ export default function LandingCandidates() {
                 href={CANDIDATE_FORM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackMetaLead(`Candidate Highlight - ${card.title}`)}
                 className={styles.cultureCard}
                 variants={fadeUp}
               >
@@ -173,6 +177,7 @@ export default function LandingCandidates() {
               href={CANDIDATE_FORM_URL}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackMetaLead('Candidate Google Form Section')}
               className="btn btn-primary"
             >
               Fill The Form <FaArrowRight size={13} />
@@ -190,7 +195,7 @@ export default function LandingCandidates() {
           >
             <span className="eyebrow">Candidate Experience</span>
             <h2>Built Around Your <em>Next Career Move</em></h2>
-            <p>Your career partner for leadership, tech, and creative roles across borders.</p>
+            <p>Your career partner for leadership, tech, and creative roles across India.</p>
           </motion.div>
           <motion.div
             className="grid-4"
@@ -223,6 +228,7 @@ export default function LandingCandidates() {
                 href={CANDIDATE_FORM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackMetaLead('Candidate Google Form Footer CTA')}
                 className="btn btn-primary"
               >
                 Fill The Form <FaExternalLinkAlt size={12} />

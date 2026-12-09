@@ -8,6 +8,7 @@ import axios from 'axios'
 import { Link } from 'react-router-dom'
 import { FaArrowRight, FaCheckCircle, FaWhatsapp } from 'react-icons/fa'
 import SeoHead from '../components/SeoHead'
+import { trackMetaLead } from '../utils/metaPixel'
 import styles from './LandingEmployers.module.css'
 
 const fadeUp = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } }
@@ -47,6 +48,7 @@ export default function LandingEmployers() {
     setLoading(true)
     try {
       await axios.post('/api/leads/employer', data)
+      trackMetaLead('Hire Form')
       toast.success('Thank you! Our team will be in touch within 24 hours.')
       setSubmitted(true)
       reset()

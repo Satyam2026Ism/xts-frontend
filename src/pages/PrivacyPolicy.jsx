@@ -135,14 +135,16 @@ export default function PrivacyPolicy() {
             <div className={styles.sectionBlock}>
               <div className={styles.secHead}>
                 <span className={styles.secNum}>05</span>
-                <h2>Website Visitors &amp; Cookies</h2>
+                <h2>Website Visitors, Cookies &amp; Meta Pixel</h2>
               </div>
               <p>
                 When you browse our website, standard server and hosting logs may record technical
                 details such as browser type, device type, IP address, and pages visited for
-                security, reliability, and performance. If optional analytics or campaign-measurement
-                cookies are enabled, you can block or clear cookies anytime through your browser
-                settings.
+                security and performance. We also use <strong>Meta Pixel</strong> (and related
+                cookies/pixels) to understand website visits, measure advertising effectiveness, and
+                track inquiry or form conversions on our campaigns. You can disable or clear
+                cookies at any time in your browser settings or manage ad preferences in your Meta
+                account settings.
               </p>
             </div>
 
